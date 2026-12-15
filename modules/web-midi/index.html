@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rawtoh MIDI</title>
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+      body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+      fieldset { margin-bottom: 1rem; display: grid; gap: 0.5rem; }
+      input, select, button { font: inherit; }
+      #log { font: 0.8rem ui-monospace, monospace; white-space: pre-wrap; max-height: 20rem; overflow: auto; }
+    </style>
+  </head>
+  <body>
+    <h1>Rawtoh MIDI</h1>
+    <p>Keep this tab open: the controller talks to Rawtoh through it.</p>
+
+    <fieldset id="enroll">
+      <legend>Enrollment</legend>
+      <label>Token (Module → Instances → Re-enroll) <input id="token" placeholder="rth_e_..." /></label>
+      <button id="enroll-btn">Enroll</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Hub</legend>
+      <label>API <input id="api-url" /></label>
+      <label>WebSocket <input id="ws-url" /></label>
+      <div>Status: <strong id="status">not enrolled</strong></div>
+      <button id="forget">Forget this instance</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>MIDI</legend>
+      <label>Input <select id="input"></select></label>
+      <label>Output <select id="output"></select></label>
+    </fieldset>
+
+    <div id="log"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

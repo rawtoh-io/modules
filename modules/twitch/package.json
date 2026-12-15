@@ -1,0 +1,17 @@
+{
+  "name": "@rawtoh/twitch",
+  "private": true,
+  "scripts": {
+    "dev": "bun run --filter '@rawtoh/twitch-*' dev",
+    "dev:api": "bun run --filter @rawtoh/twitch-api dev",
+    "dev:web": "bun run --filter @rawtoh/twitch-web dev",
+    "build": "bun run --filter @rawtoh/twitch-web build",
+    "lint": "bun run --filter @rawtoh/twitch-web lint",
+    "format": "bun run --filter @rawtoh/twitch-web format",
+    "typecheck": "bun run --filter '@rawtoh/twitch-*' typecheck",
+    "db:generate": "bun run --filter @rawtoh/twitch-api db:generate",
+    "db:migrate": "bun run --filter @rawtoh/twitch-api db:migrate",
+    "db:push": "bun run --filter @rawtoh/twitch-api db:push",
+    "db:studio": "bun run --filter @rawtoh/twitch-api db:studio"
+  }
+}

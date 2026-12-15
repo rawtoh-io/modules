@@ -1,0 +1,17 @@
+node_modules
+dist
+coverage
+.turbo
+/target
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+*.log
+*.pem
+.DS_Store
+# k8s secrets (never commit real credentials)
+modules/*/deploy/k8s/bootstrap/secrets.yaml
+# Local modules: instance identity (Ed25519 key) and dev server
+modules/*/state/
+modules/local-minecraft/server/

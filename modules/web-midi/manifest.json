@@ -1,0 +1,88 @@
+{
+  "openrpc": "1.3.2",
+  "info": { "title": "MIDI", "version": "0.1.0" },
+  "methods": [
+    {
+      "name": "midi.note",
+      "summary": "Send a note on (velocity 0 = off), e.g. to light a pad",
+      "params": [
+        { "name": "channel", "required": true, "schema": { "type": "integer", "minimum": 1, "maximum": 16 } },
+        { "name": "note", "required": true, "schema": { "type": "integer", "minimum": 0, "maximum": 127 } },
+        { "name": "velocity", "required": true, "schema": { "type": "integer", "minimum": 0, "maximum": 127 } }
+      ],
+      "result": { "name": "result", "schema": { "type": "object" } },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "midi.cc",
+      "summary": "Send a control change, e.g. move a motorized fader or set an encoder LED ring",
+      "params": [
+        { "name": "channel", "required": true, "schema": { "type": "integer", "minimum": 1, "maximum": 16 } },
+        { "name": "controller", "required": true, "schema": { "type": "integer", "minimum": 0, "maximum": 127 } },
+        { "name": "value", "required": true, "schema": { "type": "integer", "minimum": 0, "maximum": 127 } }
+      ],
+      "result": { "name": "result", "schema": { "type": "object" } },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "midi.pitch_bend",
+      "summary": "Send a pitch bend; Mackie Control motorized faders use this (one channel per fader)",
+      "params": [
+        { "name": "channel", "required": true, "schema": { "type": "integer", "minimum": 1, "maximum": 16 } },
+        { "name": "value", "required": true, "schema": { "type": "integer", "minimum": -8192, "maximum": 8191 } }
+      ],
+      "result": { "name": "result", "schema": { "type": "object" } },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "midi.raw",
+      "summary": "Send raw MIDI bytes (SysEx included)",
+      "params": [
+        { "name": "bytes", "required": true, "schema": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 255 } } }
+      ],
+      "result": { "name": "result", "schema": { "type": "object" } },
+      "paramStructure": "by-name"
+    }
+  ],
+  "x-events": [
+    {
+      "name": "midi.note",
+      "summary": "Key or pad pressed / released",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "channel": { "type": "integer", "description": "1-16" },
+          "note": { "type": "integer" },
+          "velocity": { "type": "integer" },
+          "on": { "type": "boolean" }
+        },
+        "required": ["channel", "note", "velocity", "on"]
+      }
+    },
+    {
+      "name": "midi.cc",
+      "summary": "Knob, slider or button sending a control change",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "channel": { "type": "integer", "description": "1-16" },
+          "controller": { "type": "integer" },
+          "value": { "type": "integer" }
+        },
+        "required": ["channel", "controller", "value"]
+      }
+    },
+    {
+      "name": "midi.pitch_bend",
+      "summary": "Pitch wheel, or a Mackie Control fader",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "channel": { "type": "integer", "description": "1-16" },
+          "value": { "type": "integer", "description": "-8192..8191" }
+        },
+        "required": ["channel", "value"]
+      }
+    }
+  ]
+}

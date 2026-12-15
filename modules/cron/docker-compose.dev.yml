@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: postgres-cron
+    ports:
+      - "10802:5432"
+    environment:
+      POSTGRES_USER: rawtoh
+      POSTGRES_PASSWORD: rawtoh
+      POSTGRES_DB: cron
+    volumes:
+      - postgres-cron-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  postgres-cron-data:

@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: discord-api
+  namespace: rawtoh
+spec:
+  # Keep 1: the container runs DB migrations at startup (bun run migrate.ts),
+  # which must not race across replicas, and holds the single Discord gateway
+  # session — a second replica would deliver every event twice.
+  replicas: 1
+  selector:
+    matchLabels:
+      app: discord-api
+  template:
+    metadata:
+      labels:
+        app: discord-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/rawtoh-io/module-discord-api:production
+          # Mutable tag: rollouts always pull the latest build.
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 11000
+          env:
+            - name: PORT
+              value: "11000"
+          envFrom:
+            - configMapRef:
+                name: discord-config
+            - secretRef:
+                name: discord-secrets
+          # /health only comes up after migrations — give it time.
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 11000
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 11000
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 11000
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: discord-api
+  namespace: rawtoh
+spec:
+  selector:
+    app: discord-api
+  ports:
+    - port: 11000
+      targetPort: 11000

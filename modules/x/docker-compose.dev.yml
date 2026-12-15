@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: postgres-x
+    ports:
+      - "10902:5432"
+    environment:
+      POSTGRES_USER: rawtoh
+      POSTGRES_PASSWORD: rawtoh
+      POSTGRES_DB: x
+    volumes:
+      - postgres-x-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  postgres-x-data:

@@ -1,0 +1,28 @@
+{
+  "name": "rawtoh-modules",
+  "private": true,
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "format": "turbo format",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "db:generate": "turbo db:generate",
+    "db:migrate": "turbo db:migrate",
+    "db:push": "turbo db:push",
+    "db:studio": "turbo db:studio"
+  },
+  "devDependencies": {
+    "turbo": "^2.8.17",
+    "typescript": "^5.9.2"
+  },
+  "packageManager": "bun@1.4.4",
+  "workspaces": [
+    "packages/sdk-ts",
+    "packages/ui",
+    "modules/*",
+    "modules/*/apps/*",
+    "modules/*/packages/*"
+  ]
+}

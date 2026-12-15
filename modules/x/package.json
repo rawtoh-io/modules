@@ -1,0 +1,17 @@
+{
+  "name": "@rawtoh/x",
+  "private": true,
+  "scripts": {
+    "dev": "bun run --filter '@rawtoh/x-*' dev",
+    "dev:api": "bun run --filter @rawtoh/x-api dev",
+    "dev:web": "bun run --filter @rawtoh/x-web dev",
+    "build": "bun run --filter @rawtoh/x-web build",
+    "lint": "bun run --filter @rawtoh/x-web lint",
+    "format": "bun run --filter @rawtoh/x-web format",
+    "typecheck": "bun run --filter '@rawtoh/x-*' typecheck",
+    "db:generate": "bun run --filter @rawtoh/x-api db:generate",
+    "db:migrate": "bun run --filter @rawtoh/x-api db:migrate",
+    "db:push": "bun run --filter @rawtoh/x-api db:push",
+    "db:studio": "bun run --filter @rawtoh/x-api db:studio"
+  }
+}

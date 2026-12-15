@@ -1,0 +1,17 @@
+{
+  "name": "@rawtoh/discord",
+  "private": true,
+  "scripts": {
+    "dev": "bun run --filter '@rawtoh/discord-*' dev",
+    "dev:api": "bun run --filter @rawtoh/discord-api dev",
+    "dev:web": "bun run --filter @rawtoh/discord-web dev",
+    "build": "bun run --filter @rawtoh/discord-web build",
+    "lint": "bun run --filter @rawtoh/discord-web lint",
+    "format": "bun run --filter @rawtoh/discord-web format",
+    "typecheck": "bun run --filter '@rawtoh/discord-*' typecheck",
+    "db:generate": "bun run --filter @rawtoh/discord-api db:generate",
+    "db:migrate": "bun run --filter @rawtoh/discord-api db:migrate",
+    "db:push": "bun run --filter @rawtoh/discord-api db:push",
+    "db:studio": "bun run --filter @rawtoh/discord-api db:studio"
+  }
+}

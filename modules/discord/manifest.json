@@ -1,0 +1,779 @@
+{
+  "openrpc": "1.3.2",
+  "info": {
+    "title": "Discord",
+    "version": "0.1.0"
+  },
+  "methods": [
+    {
+      "name": "guild.get",
+      "summary": "Get this server, with approximate member counts",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "description": "Discord guild object"
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "channel.list",
+      "summary": "List the server's channels",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "Discord channel objects"
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "role.list",
+      "summary": "List the server's roles",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "Discord role objects"
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "message.send",
+      "summary": "Send a message to a channel, optionally as a reply (@everyone/@here are not pinged)",
+      "params": [
+        {
+          "name": "channel_id",
+          "summary": "Channel ID (must belong to this server)",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "name": "content",
+          "summary": "Message text",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "name": "reply_to",
+          "summary": "ID of the message to reply to",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "channel_id": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "message.edit",
+      "summary": "Edit one of the bot's messages",
+      "params": [
+        {
+          "name": "channel_id",
+          "summary": "Channel ID (must belong to this server)",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "name": "message_id",
+          "summary": "Message ID",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "name": "content",
+          "summary": "New message text",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "message.delete",
+      "summary": "Delete a message",
+      "params": [
+        {
+          "name": "channel_id",
+          "summary": "Channel ID (must belong to this server)",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "name": "message_id",
+          "summary": "Message ID",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "message.react",
+      "summary": "Add a reaction as the bot",
+      "params": [
+        {
+          "name": "channel_id",
+          "summary": "Channel ID (must belong to this server)",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "name": "message_id",
+          "summary": "Message ID",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "name": "emoji",
+          "summary": "Unicode emoji, or name:id for a custom emoji",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "member.get",
+      "summary": "Get a server member",
+      "params": [
+        {
+          "name": "user_id",
+          "summary": "Discord user ID",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "description": "Discord guild member object"
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "member.add_role",
+      "summary": "Give a role to a member",
+      "params": [
+        {
+          "name": "user_id",
+          "summary": "Discord user ID",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "name": "role_id",
+          "summary": "Role ID",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "member.remove_role",
+      "summary": "Remove a role from a member",
+      "params": [
+        {
+          "name": "user_id",
+          "summary": "Discord user ID",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "name": "role_id",
+          "summary": "Role ID",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "dm.send",
+      "summary": "Send a direct message to a member of this server",
+      "params": [
+        {
+          "name": "user_id",
+          "summary": "Discord user ID (must be a member of this server)",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "name": "content",
+          "summary": "Message text",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "channel_id": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "command.list",
+      "summary": "List the server's slash commands",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "command.get",
+      "summary": "Get one of the server's slash commands by name",
+      "params": [
+        {
+          "name": "name",
+          "summary": "Command name, without the slash",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "command.create",
+      "summary": "Create a slash command in the server (overwrites one with the same name)",
+      "params": [
+        {
+          "name": "name",
+          "summary": "1-32 chars, lowercase, no spaces",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "name": "description",
+          "summary": "1-100 chars",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "name": "options",
+          "summary": "Discord application-command options (type, name, description, required…)",
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "command.update",
+      "summary": "Update a slash command's description and/or options",
+      "params": [
+        {
+          "name": "name",
+          "summary": "Command name, without the slash",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "name": "description",
+          "summary": "1-100 chars",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "options",
+          "summary": "Discord application-command options (type, name, description, required…)",
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "command.delete",
+      "summary": "Delete one of the server's slash commands by name",
+      "params": [
+        {
+          "name": "name",
+          "summary": "Command name, without the slash",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "command.reply",
+      "summary": "Answer a slash command. Discord shows 'thinking…' from the command.invoke event until this is called; after 15 minutes without a reply it shows 'did not respond'. Use message.send instead for a separate message.",
+      "params": [
+        {
+          "name": "token",
+          "summary": "`token` of the command.invoke event being answered",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "name": "content",
+          "summary": "Reply text",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    }
+  ],
+  "x-events": [
+    {
+      "name": "message.create",
+      "summary": "Emitted when a message is posted in the server (the bot's own messages excluded)",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "channel_id": {
+            "type": "string"
+          },
+          "author": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "username": {
+                "type": "string"
+              },
+              "global_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "bot": {
+                "type": "boolean"
+              }
+            }
+          },
+          "content": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "reply_to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "message.delete",
+      "summary": "Emitted when a message is deleted",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "channel_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "reaction.add",
+      "summary": "Emitted when someone reacts to a message",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string"
+          },
+          "channel_id": {
+            "type": "string"
+          },
+          "user_id": {
+            "type": "string"
+          },
+          "emoji": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Unicode emoji, or name:id for a custom emoji"
+          }
+        }
+      }
+    },
+    {
+      "name": "member.join",
+      "summary": "Emitted when a member joins the server",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "username": {
+                "type": "string"
+              },
+              "global_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "bot": {
+                "type": "boolean"
+              }
+            }
+          },
+          "joined_at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "member.leave",
+      "summary": "Emitted when a member leaves or is removed from the server",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "username": {
+                "type": "string"
+              },
+              "global_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "bot": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "command.invoke",
+      "summary": "Emitted when a member uses one of the server's slash commands (see command.create). The command is already acknowledged: answer it with command.reply and the event's token.",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Command name, without the slash"
+          },
+          "options": {
+            "type": "object",
+            "description": "Option values keyed by option name (top-level options only)",
+            "additionalProperties": true
+          },
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "username": {
+                "type": "string"
+              },
+              "global_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "bot": {
+                "type": "boolean"
+              }
+            }
+          },
+          "channel_id": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string",
+            "description": "Pass to command.reply to answer this command (valid 15 minutes)"
+          }
+        }
+      }
+    }
+  ]
+}

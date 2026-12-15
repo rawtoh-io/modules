@@ -1,0 +1,42 @@
+# Module Cron — Caddy site block (standalone / external-proxy modes).
+# The module is served at cron.<DOMAIN>.
+#
+# Standalone: imported by this repo's root Caddyfile (see
+# docker-compose.caddy.yml — mounted at /etc/caddy/module-cron.caddy).
+#
+# Behind your own Caddy: copy this file into a directory imported by your
+# main Caddyfile (e.g. `import /etc/caddy/sites/*.caddy`) and run
+# `caddy reload`. Requires cron-web and cron-api reachable on the same
+# Docker network.
+#
+# Note: the cron-web nginx sets the CSP header (app-specific) — Caddy only
+# adds the generic security headers here.
+
+cron.{$DOMAIN} {
+	encode zstd gzip
+
+	# Security headers
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# API (Hono): REST + SSE
+	handle /api/* {
+		reverse_proxy cron-api:10800
+	}
+
+	# Rawtoh OIDC callback
+	handle /callback* {
+		reverse_proxy cron-api:10800
+	}
+
+	# SPA (nginx container serving the Vite build)
+	handle {
+		reverse_proxy cron-web:80
+	}
+}

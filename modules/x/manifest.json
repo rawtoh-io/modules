@@ -1,0 +1,365 @@
+{
+  "openrpc": "1.3.2",
+  "info": {
+    "title": "X",
+    "version": "0.1.0"
+  },
+  "methods": [
+    {
+      "name": "user.me",
+      "summary": "Get the connected X account",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "username": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "user.get_by_username",
+      "summary": "Get an X user by username",
+      "params": [
+        {
+          "name": "username",
+          "summary": "Username without the @",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "username": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "profile_image_url": {
+              "type": "string"
+            },
+            "public_metrics": {
+              "type": "object",
+              "properties": {
+                "followers_count": {
+                  "type": "integer"
+                },
+                "following_count": {
+                  "type": "integer"
+                },
+                "tweet_count": {
+                  "type": "integer"
+                },
+                "listed_count": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "post.create",
+      "summary": "Publish a post, optionally as a reply or a quote",
+      "params": [
+        {
+          "name": "text",
+          "summary": "Post text",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "name": "reply_to",
+          "summary": "ID of the post to reply to",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "quote_id",
+          "summary": "ID of the post to quote",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "post.get",
+      "summary": "Get a post by ID",
+      "params": [
+        {
+          "name": "id",
+          "summary": "ID of the post to get",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "author_id": {
+              "type": "string"
+            },
+            "conversation_id": {
+              "type": "string"
+            },
+            "created_at": {
+              "type": "string"
+            },
+            "public_metrics": {
+              "type": "object",
+              "properties": {
+                "retweet_count": {
+                  "type": "integer"
+                },
+                "reply_count": {
+                  "type": "integer"
+                },
+                "like_count": {
+                  "type": "integer"
+                },
+                "quote_count": {
+                  "type": "integer"
+                },
+                "bookmark_count": {
+                  "type": "integer"
+                },
+                "impression_count": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "post.delete",
+      "summary": "Delete one of the account's posts",
+      "params": [
+        {
+          "name": "id",
+          "summary": "ID of the post to delete",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "post.like",
+      "summary": "Like a post",
+      "params": [
+        {
+          "name": "id",
+          "summary": "ID of the post to like",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "post.unlike",
+      "summary": "Remove a like from a post",
+      "params": [
+        {
+          "name": "id",
+          "summary": "ID of the post to unlike",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "post.repost",
+      "summary": "Repost a post",
+      "params": [
+        {
+          "name": "id",
+          "summary": "ID of the post to repost",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "post.unrepost",
+      "summary": "Undo a repost",
+      "params": [
+        {
+          "name": "id",
+          "summary": "ID of the post to unrepost",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "dm.send",
+      "summary": "Send a direct message to a user (by user_id or username)",
+      "params": [
+        {
+          "name": "text",
+          "summary": "Message text",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "name": "user_id",
+          "summary": "Recipient X user ID",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "username",
+          "summary": "Recipient username, used when user_id is not given",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "dm_conversation_id": {
+              "type": "string"
+            },
+            "dm_event_id": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    }
+  ],
+  "x-events": []
+}

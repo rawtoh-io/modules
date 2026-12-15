@@ -1,0 +1,2692 @@
+{
+  "openrpc": "1.3.2",
+  "info": {
+    "title": "OBS",
+    "version": "0.1.0"
+  },
+  "methods": [
+    {
+      "name": "general.get_version",
+      "summary": "Get OBS and obs-websocket version info",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "obsVersion": {
+              "type": "string",
+              "description": "Current OBS Studio version"
+            },
+            "obsWebSocketVersion": {
+              "type": "string",
+              "description": "Current obs-websocket version"
+            },
+            "rpcVersion": {
+              "type": "number",
+              "description": "Current latest obs-websocket RPC version"
+            },
+            "availableRequests": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Array of available RPC requests for the currently negotiated RPC version"
+            },
+            "supportedImageFormats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Image formats available in `GetSourceScreenshot` and `SaveSourceScreenshot` requests."
+            },
+            "platform": {
+              "type": "string",
+              "description": "Name of the platform. Usually `windows`, `macos`, or `ubuntu` (linux flavor). Not guaranteed to be any of those"
+            },
+            "platformDescription": {
+              "type": "string",
+              "description": "Description of the platform, like `Windows 10 (10.0)`"
+            }
+          },
+          "required": [
+            "obsVersion",
+            "obsWebSocketVersion",
+            "rpcVersion",
+            "availableRequests",
+            "supportedImageFormats",
+            "platform",
+            "platformDescription"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "general.get_stats",
+      "summary": "Get OBS performance statistics",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "cpuUsage": {
+              "type": "number",
+              "description": "Current CPU usage in percent"
+            },
+            "memoryUsage": {
+              "type": "number",
+              "description": "Amount of memory in MB currently being used by OBS"
+            },
+            "availableDiskSpace": {
+              "type": "number",
+              "description": "Available disk space on the device being used for recording storage"
+            },
+            "activeFps": {
+              "type": "number",
+              "description": "Current FPS being rendered"
+            },
+            "averageFrameRenderTime": {
+              "type": "number",
+              "description": "Average time in milliseconds that OBS is taking to render a frame"
+            },
+            "renderSkippedFrames": {
+              "type": "number",
+              "description": "Number of frames skipped by OBS in the render thread"
+            },
+            "renderTotalFrames": {
+              "type": "number",
+              "description": "Total number of frames outputted by the render thread"
+            },
+            "outputSkippedFrames": {
+              "type": "number",
+              "description": "Number of frames skipped by OBS in the output thread"
+            },
+            "outputTotalFrames": {
+              "type": "number",
+              "description": "Total number of frames outputted by the output thread"
+            },
+            "webSocketSessionIncomingMessages": {
+              "type": "number",
+              "description": "Total number of messages received by obs-websocket from the client"
+            },
+            "webSocketSessionOutgoingMessages": {
+              "type": "number",
+              "description": "Total number of messages sent by obs-websocket to the client"
+            }
+          },
+          "required": [
+            "cpuUsage",
+            "memoryUsage",
+            "availableDiskSpace",
+            "activeFps",
+            "averageFrameRenderTime",
+            "renderSkippedFrames",
+            "renderTotalFrames",
+            "outputSkippedFrames",
+            "outputTotalFrames",
+            "webSocketSessionIncomingMessages",
+            "webSocketSessionOutgoingMessages"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "general.trigger_hotkey",
+      "summary": "Trigger an OBS hotkey by name",
+      "params": [
+        {
+          "name": "hotkeyName",
+          "summary": "Name of the hotkey to trigger",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "studio.get_mode",
+      "summary": "Check if studio mode is enabled",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "studioModeEnabled": {
+              "type": "boolean",
+              "description": "Whether studio mode is enabled"
+            }
+          },
+          "required": [
+            "studioModeEnabled"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "studio.set_mode",
+      "summary": "Enable or disable studio mode",
+      "params": [
+        {
+          "name": "studioModeEnabled",
+          "summary": "True == Enabled, False == Disabled",
+          "required": true,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "scene.list",
+      "summary": "List all scenes (current program/preview included)",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "currentProgramSceneName": {
+              "type": "string",
+              "description": "Current program scene name. Can be `null` if non-main canvas or internal state desync"
+            },
+            "currentProgramSceneUuid": {
+              "type": "string",
+              "description": "Current program scene UUID. Can be `null` if non-main canvas or internal state desync"
+            },
+            "currentPreviewSceneName": {
+              "type": "string",
+              "description": "Current preview scene name. `null` if not in studio mode or non-main canvas"
+            },
+            "currentPreviewSceneUuid": {
+              "type": "string",
+              "description": "Current preview scene UUID. `null` if not in studio mode or non-main canvas"
+            },
+            "scenes": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Array of scenes"
+            }
+          },
+          "required": [
+            "currentProgramSceneName",
+            "currentProgramSceneUuid",
+            "currentPreviewSceneName",
+            "currentPreviewSceneUuid",
+            "scenes"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "scene.get_current",
+      "summary": "Get the current program scene",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sceneName": {
+              "type": "string",
+              "description": "Current program scene name"
+            },
+            "sceneUuid": {
+              "type": "string",
+              "description": "Current program scene UUID"
+            },
+            "currentProgramSceneName": {
+              "type": "string",
+              "description": "Current program scene name (Deprecated)"
+            },
+            "currentProgramSceneUuid": {
+              "type": "string",
+              "description": "Current program scene UUID (Deprecated)"
+            }
+          },
+          "required": [
+            "sceneName",
+            "sceneUuid",
+            "currentProgramSceneName",
+            "currentProgramSceneUuid"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "scene.set_current",
+      "summary": "Switch the program scene",
+      "params": [
+        {
+          "name": "sceneName",
+          "summary": "Scene name to set as the current program scene",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "scene.get_preview",
+      "summary": "Get the current preview scene (studio mode)",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sceneName": {
+              "type": "string",
+              "description": "Current preview scene name"
+            },
+            "sceneUuid": {
+              "type": "string",
+              "description": "Current preview scene UUID"
+            },
+            "currentPreviewSceneName": {
+              "type": "string",
+              "description": "Current preview scene name"
+            },
+            "currentPreviewSceneUuid": {
+              "type": "string",
+              "description": "Current preview scene UUID"
+            }
+          },
+          "required": [
+            "sceneName",
+            "sceneUuid",
+            "currentPreviewSceneName",
+            "currentPreviewSceneUuid"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "scene.set_preview",
+      "summary": "Set the preview scene (studio mode)",
+      "params": [
+        {
+          "name": "sceneName",
+          "summary": "Scene name to set as the current preview scene",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "scene.create",
+      "summary": "Create a new scene",
+      "params": [
+        {
+          "name": "sceneName",
+          "summary": "Name for the new scene",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sceneUuid": {
+              "type": "string",
+              "description": "UUID of the created scene"
+            }
+          },
+          "required": [
+            "sceneUuid"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "scene.remove",
+      "summary": "Remove a scene",
+      "params": [
+        {
+          "name": "sceneName",
+          "summary": "Name of the scene to remove",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "scene_item.list",
+      "summary": "List items of a scene",
+      "params": [
+        {
+          "name": "sceneName",
+          "summary": "Name of the scene to get the items of",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sceneItems": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Array of scene items in the scene"
+            }
+          },
+          "required": [
+            "sceneItems"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "scene_item.get_enabled",
+      "summary": "Get the enable state of a scene item",
+      "params": [
+        {
+          "name": "sceneName",
+          "summary": "Name of the scene the item is in",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "sceneItemId",
+          "summary": "Numeric ID of the scene item",
+          "required": true,
+          "schema": {
+            "type": "number"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sceneItemEnabled": {
+              "type": "boolean",
+              "description": "Whether the scene item is enabled. `true` for enabled, `false` for disabled"
+            }
+          },
+          "required": [
+            "sceneItemEnabled"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "scene_item.set_enabled",
+      "summary": "Show or hide a scene item",
+      "params": [
+        {
+          "name": "sceneName",
+          "summary": "Name of the scene the item is in",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "sceneItemId",
+          "summary": "Numeric ID of the scene item",
+          "required": true,
+          "schema": {
+            "type": "number"
+          }
+        },
+        {
+          "name": "sceneItemEnabled",
+          "summary": "New enable state of the scene item",
+          "required": true,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "scene_item.get_transform",
+      "summary": "Get the transform/crop info of a scene item",
+      "params": [
+        {
+          "name": "sceneName",
+          "summary": "Name of the scene the item is in",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "sceneItemId",
+          "summary": "Numeric ID of the scene item",
+          "required": true,
+          "schema": {
+            "type": "number"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sceneItemTransform": {
+              "type": "object",
+              "description": "Object containing scene item transform info (positionX, positionY, scaleX, scaleY, rotation, width, height, alignment, bounds*, crop*)"
+            }
+          },
+          "required": [
+            "sceneItemTransform"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "scene_item.set_transform",
+      "summary": "Set the transform/crop info of a scene item",
+      "params": [
+        {
+          "name": "sceneName",
+          "summary": "Name of the scene the item is in",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "sceneItemId",
+          "summary": "Numeric ID of the scene item",
+          "required": true,
+          "schema": {
+            "type": "number"
+          }
+        },
+        {
+          "name": "sceneItemTransform",
+          "summary": "Object containing scene item transform info to update (positionX, positionY, scaleX, scaleY, rotation, alignment, bounds*, crop*)",
+          "required": true,
+          "schema": {
+            "type": "object"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "scene_item.get_index",
+      "summary": "Get the index position of a scene item in a scene (0 is the bottom)",
+      "params": [
+        {
+          "name": "sceneName",
+          "summary": "Name of the scene the item is in",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "sceneItemId",
+          "summary": "Numeric ID of the scene item",
+          "required": true,
+          "schema": {
+            "type": "number"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sceneItemIndex": {
+              "type": "number",
+              "description": "Index position of the scene item"
+            }
+          },
+          "required": [
+            "sceneItemIndex"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "scene_item.set_index",
+      "summary": "Set the index position of a scene item in a scene (0 is the bottom)",
+      "params": [
+        {
+          "name": "sceneName",
+          "summary": "Name of the scene the item is in",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "sceneItemId",
+          "summary": "Numeric ID of the scene item",
+          "required": true,
+          "schema": {
+            "type": "number"
+          }
+        },
+        {
+          "name": "sceneItemIndex",
+          "summary": "New index position of the scene item (>= 0)",
+          "required": true,
+          "schema": {
+            "type": "number"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "input.list",
+      "summary": "List inputs (optionally filtered by kind)",
+      "params": [
+        {
+          "name": "inputKind",
+          "summary": "Restrict the array to only inputs of the specified kind",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "inputs": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Array of inputs"
+            }
+          },
+          "required": [
+            "inputs"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "input.get_mute",
+      "summary": "Get the mute state of an input",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of input to get the mute state of",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "inputMuted": {
+              "type": "boolean",
+              "description": "Whether the input is muted"
+            }
+          },
+          "required": [
+            "inputMuted"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "input.set_mute",
+      "summary": "Mute or unmute an input",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of the input to set the mute state of",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inputMuted",
+          "summary": "Whether to mute the input or not",
+          "required": true,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "input.toggle_mute",
+      "summary": "Toggle the mute state of an input",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of the input to toggle the mute state of",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "inputMuted": {
+              "type": "boolean",
+              "description": "Whether the input has been muted or unmuted"
+            }
+          },
+          "required": [
+            "inputMuted"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "input.get_volume",
+      "summary": "Get the volume of an input",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of the input to get the volume of",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "inputVolumeMul": {
+              "type": "number",
+              "description": "Volume setting in mul"
+            },
+            "inputVolumeDb": {
+              "type": "number",
+              "description": "Volume setting in dB"
+            }
+          },
+          "required": [
+            "inputVolumeMul",
+            "inputVolumeDb"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "input.set_volume",
+      "summary": "Set the volume of an input (one of inputVolumeDb / inputVolumeMul is required)",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of the input to set the volume of",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inputVolumeDb",
+          "summary": "Volume setting in dB",
+          "schema": {
+            "type": "number"
+          }
+        },
+        {
+          "name": "inputVolumeMul",
+          "summary": "Volume setting in mul",
+          "schema": {
+            "type": "number"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "input.create",
+      "summary": "Create a new input, adding it as a scene item on the specified scene",
+      "params": [
+        {
+          "name": "sceneName",
+          "summary": "Name of the scene to add the input to as a scene item",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inputName",
+          "summary": "Name of the new input to create",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inputKind",
+          "summary": "The kind of input to be created (e.g. text_gdiplus_v2, ffmpeg_source)",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inputSettings",
+          "summary": "Settings object to initialize the input with",
+          "schema": {
+            "type": "object"
+          }
+        },
+        {
+          "name": "sceneItemEnabled",
+          "summary": "Whether to set the created scene item to enabled or disabled (default: true)",
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "inputUuid": {
+              "type": "string",
+              "description": "UUID of the newly created input"
+            },
+            "sceneItemId": {
+              "type": "number",
+              "description": "ID of the newly created scene item"
+            }
+          },
+          "required": [
+            "inputUuid",
+            "sceneItemId"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "input.remove",
+      "summary": "Remove an existing input (also removes all its scene items)",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of the input to remove",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "input.get_settings",
+      "summary": "Get the settings of an input",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of the input to get the settings of",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "inputSettings": {
+              "type": "object",
+              "description": "Object of settings for the input"
+            },
+            "inputKind": {
+              "type": "string",
+              "description": "The kind of the input"
+            }
+          },
+          "required": [
+            "inputSettings",
+            "inputKind"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "input.set_settings",
+      "summary": "Set the settings of an input",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of the input to set the settings of",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inputSettings",
+          "summary": "Object of settings to apply",
+          "required": true,
+          "schema": {
+            "type": "object"
+          }
+        },
+        {
+          "name": "overlay",
+          "summary": "True to apply on top of existing settings, false to reset to defaults first (default: true)",
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "input.get_monitor_type",
+      "summary": "Get the audio monitor type of an input",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of the input to get the audio monitor type of",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "monitorType": {
+              "type": "string",
+              "description": "Audio monitor type (OBS_MONITORING_TYPE_NONE, OBS_MONITORING_TYPE_MONITOR_ONLY, OBS_MONITORING_TYPE_MONITOR_AND_OUTPUT)"
+            }
+          },
+          "required": [
+            "monitorType"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "input.set_monitor_type",
+      "summary": "Set the audio monitor type of an input",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of the input to set the audio monitor type of",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "monitorType",
+          "summary": "Audio monitor type (OBS_MONITORING_TYPE_NONE, OBS_MONITORING_TYPE_MONITOR_ONLY, OBS_MONITORING_TYPE_MONITOR_AND_OUTPUT)",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "stream.get_status",
+      "summary": "Get stream output status",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "outputActive": {
+              "type": "boolean",
+              "description": "Whether the output is active"
+            },
+            "outputReconnecting": {
+              "type": "boolean",
+              "description": "Whether the output is currently reconnecting"
+            },
+            "outputTimecode": {
+              "type": "string",
+              "description": "Current formatted timecode string for the output"
+            },
+            "outputDuration": {
+              "type": "number",
+              "description": "Current duration in milliseconds for the output"
+            },
+            "outputCongestion": {
+              "type": "number",
+              "description": "Congestion of the output"
+            },
+            "outputBytes": {
+              "type": "number",
+              "description": "Number of bytes sent by the output"
+            },
+            "outputSkippedFrames": {
+              "type": "number",
+              "description": "Number of frames skipped by the output's process"
+            },
+            "outputTotalFrames": {
+              "type": "number",
+              "description": "Total number of frames delivered by the output's process"
+            }
+          },
+          "required": [
+            "outputActive",
+            "outputReconnecting",
+            "outputTimecode",
+            "outputDuration",
+            "outputCongestion",
+            "outputBytes",
+            "outputSkippedFrames",
+            "outputTotalFrames"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "stream.start",
+      "summary": "Start streaming",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "stream.stop",
+      "summary": "Stop streaming",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "stream.toggle",
+      "summary": "Toggle streaming",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "outputActive": {
+              "type": "boolean",
+              "description": "New state of the stream output"
+            }
+          },
+          "required": [
+            "outputActive"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "stream.send_caption",
+      "summary": "Send a caption on the stream",
+      "params": [
+        {
+          "name": "captionText",
+          "summary": "Caption text",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "record.get_status",
+      "summary": "Get record output status",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "outputActive": {
+              "type": "boolean",
+              "description": "Whether the output is active"
+            },
+            "outputPaused": {
+              "type": "boolean",
+              "description": "Whether the output is paused"
+            },
+            "outputTimecode": {
+              "type": "string",
+              "description": "Current formatted timecode string for the output"
+            },
+            "outputDuration": {
+              "type": "number",
+              "description": "Current duration in milliseconds for the output"
+            },
+            "outputBytes": {
+              "type": "number",
+              "description": "Number of bytes sent by the output"
+            }
+          },
+          "required": [
+            "outputActive",
+            "outputPaused",
+            "outputTimecode",
+            "outputDuration",
+            "outputBytes"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "record.start",
+      "summary": "Start recording",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "record.stop",
+      "summary": "Stop recording",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "outputPath": {
+              "type": "string",
+              "description": "File name for the saved recording"
+            }
+          },
+          "required": [
+            "outputPath"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "record.toggle",
+      "summary": "Toggle recording",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "outputActive": {
+              "type": "boolean",
+              "description": "The new active state of the output"
+            }
+          },
+          "required": [
+            "outputActive"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "record.pause",
+      "summary": "Pause recording",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "record.resume",
+      "summary": "Resume recording",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "record.toggle_pause",
+      "summary": "Toggle record pause",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "replay_buffer.get_status",
+      "summary": "Get replay buffer status",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "outputActive": {
+              "type": "boolean",
+              "description": "Whether the output is active"
+            }
+          },
+          "required": [
+            "outputActive"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "replay_buffer.start",
+      "summary": "Start the replay buffer",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "replay_buffer.stop",
+      "summary": "Stop the replay buffer",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "replay_buffer.toggle",
+      "summary": "Toggle the replay buffer",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "outputActive": {
+              "type": "boolean",
+              "description": "Whether the output is active"
+            }
+          },
+          "required": [
+            "outputActive"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "replay_buffer.save",
+      "summary": "Save the replay buffer to disk",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "media.get_status",
+      "summary": "Get the status of a media input",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of the media input",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "mediaState": {
+              "type": "string",
+              "description": "State of the media input"
+            },
+            "mediaDuration": {
+              "type": "number",
+              "description": "Total duration of the playing media in milliseconds. `null` if not playing"
+            },
+            "mediaCursor": {
+              "type": "number",
+              "description": "Position of the cursor in milliseconds. `null` if not playing"
+            }
+          },
+          "required": [
+            "mediaState",
+            "mediaDuration",
+            "mediaCursor"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "media.play",
+      "summary": "Play a media input",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of the media input",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "media.pause",
+      "summary": "Pause a media input",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of the media input",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "media.restart",
+      "summary": "Restart a media input",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of the media input",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "media.stop",
+      "summary": "Stop a media input",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of the media input",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "media.next",
+      "summary": "Next track on a media input",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of the media input",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "media.previous",
+      "summary": "Previous track on a media input",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of the media input",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "media.set_time",
+      "summary": "Seek a media input (milliseconds)",
+      "params": [
+        {
+          "name": "inputName",
+          "summary": "Name of the media input",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "mediaCursor",
+          "summary": "New cursor position to set",
+          "required": true,
+          "schema": {
+            "type": "number"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "transition.list",
+      "summary": "List scene transitions",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "currentSceneTransitionName": {
+              "type": "string",
+              "description": "Name of the current scene transition. Can be null"
+            },
+            "currentSceneTransitionUuid": {
+              "type": "string",
+              "description": "UUID of the current scene transition. Can be null"
+            },
+            "currentSceneTransitionKind": {
+              "type": "string",
+              "description": "Kind of the current scene transition. Can be null"
+            },
+            "transitions": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Array of transitions"
+            }
+          },
+          "required": [
+            "currentSceneTransitionName",
+            "currentSceneTransitionUuid",
+            "currentSceneTransitionKind",
+            "transitions"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "transition.get_current",
+      "summary": "Get the current scene transition",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "transitionName": {
+              "type": "string",
+              "description": "Name of the transition"
+            },
+            "transitionUuid": {
+              "type": "string",
+              "description": "UUID of the transition"
+            },
+            "transitionKind": {
+              "type": "string",
+              "description": "Kind of the transition"
+            },
+            "transitionFixed": {
+              "type": "boolean",
+              "description": "Whether the transition uses a fixed (unconfigurable) duration"
+            },
+            "transitionDuration": {
+              "type": "number",
+              "description": "Configured transition duration in milliseconds. `null` if transition is fixed"
+            },
+            "transitionConfigurable": {
+              "type": "boolean",
+              "description": "Whether the transition supports being configured"
+            },
+            "transitionSettings": {
+              "type": "object",
+              "description": "Object of settings for the transition. `null` if transition is not configurable"
+            }
+          },
+          "required": [
+            "transitionName",
+            "transitionUuid",
+            "transitionKind",
+            "transitionFixed",
+            "transitionDuration",
+            "transitionConfigurable",
+            "transitionSettings"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "transition.set_current",
+      "summary": "Set the current scene transition",
+      "params": [
+        {
+          "name": "transitionName",
+          "summary": "Name of the transition to make active",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "transition.set_duration",
+      "summary": "Set the transition duration (milliseconds)",
+      "params": [
+        {
+          "name": "transitionDuration",
+          "summary": "Duration in milliseconds",
+          "required": true,
+          "schema": {
+            "type": "number"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "transition.trigger",
+      "summary": "Trigger the current studio mode transition",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "filter.list",
+      "summary": "List filters of a source",
+      "params": [
+        {
+          "name": "sourceName",
+          "summary": "Name of the source",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "filters": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Array of filters"
+            }
+          },
+          "required": [
+            "filters"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "filter.set_enabled",
+      "summary": "Enable or disable a source filter",
+      "params": [
+        {
+          "name": "sourceName",
+          "summary": "Name of the source the filter is on",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "filterName",
+          "summary": "Name of the filter",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "filterEnabled",
+          "summary": "New enable state of the filter",
+          "required": true,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "filter.get",
+      "summary": "Get a source filter (kind, index, enabled state and settings)",
+      "params": [
+        {
+          "name": "sourceName",
+          "summary": "Name of the source the filter is on",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "filterName",
+          "summary": "Name of the filter",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "filterEnabled": {
+              "type": "boolean",
+              "description": "Whether the filter is enabled"
+            },
+            "filterIndex": {
+              "type": "number",
+              "description": "Index of the filter in the list, beginning at 0"
+            },
+            "filterKind": {
+              "type": "string",
+              "description": "The kind of filter"
+            },
+            "filterSettings": {
+              "type": "object",
+              "description": "Settings object associated with the filter"
+            }
+          },
+          "required": [
+            "filterEnabled",
+            "filterIndex",
+            "filterKind",
+            "filterSettings"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "filter.set_settings",
+      "summary": "Set the settings of a source filter",
+      "params": [
+        {
+          "name": "sourceName",
+          "summary": "Name of the source the filter is on",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "filterName",
+          "summary": "Name of the filter",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "filterSettings",
+          "summary": "Object of settings to apply",
+          "required": true,
+          "schema": {
+            "type": "object"
+          }
+        },
+        {
+          "name": "overlay",
+          "summary": "True to apply on top of existing settings, false to reset to defaults first (default: true)",
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "filter.create",
+      "summary": "Create a new filter on a source",
+      "params": [
+        {
+          "name": "sourceName",
+          "summary": "Name of the source to add the filter to",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "filterName",
+          "summary": "Name of the new filter to be created",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "filterKind",
+          "summary": "The kind of filter to be created (e.g. color_key_filter_v2, gain_filter)",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "filterSettings",
+          "summary": "Settings object to initialize the filter with",
+          "schema": {
+            "type": "object"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "filter.remove",
+      "summary": "Remove a filter from a source",
+      "params": [
+        {
+          "name": "sourceName",
+          "summary": "Name of the source the filter is on",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "filterName",
+          "summary": "Name of the filter to remove",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "virtual_cam.get_status",
+      "summary": "Get virtual camera status",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "outputActive": {
+              "type": "boolean",
+              "description": "Whether the output is active"
+            }
+          },
+          "required": [
+            "outputActive"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "virtual_cam.start",
+      "summary": "Start the virtual camera",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "virtual_cam.stop",
+      "summary": "Stop the virtual camera",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "virtual_cam.toggle",
+      "summary": "Toggle the virtual camera",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "outputActive": {
+              "type": "boolean",
+              "description": "Whether the output is active"
+            }
+          },
+          "required": [
+            "outputActive"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "screenshot.get",
+      "summary": "Screenshot a source (returns base64 imageData)",
+      "params": [
+        {
+          "name": "sourceName",
+          "summary": "Name of the source to take a screenshot of",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "imageFormat",
+          "summary": "Image compression format to use. Use `GetVersion` to get compatible image formats",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "imageWidth",
+          "summary": "Width to scale the screenshot to",
+          "schema": {
+            "type": "number"
+          }
+        },
+        {
+          "name": "imageHeight",
+          "summary": "Height to scale the screenshot to",
+          "schema": {
+            "type": "number"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "imageData": {
+              "type": "string",
+              "description": "Base64-encoded screenshot"
+            }
+          },
+          "required": [
+            "imageData"
+          ]
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "obs.call",
+      "summary": "Generic obs-websocket passthrough",
+      "params": [
+        {
+          "name": "requestType",
+          "summary": "obs-websocket request type",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "requestData",
+          "summary": "obs-websocket request data",
+          "schema": {
+            "type": "object"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object"
+        }
+      },
+      "paramStructure": "by-name"
+    }
+  ],
+  "x-events": [
+    {
+      "name": "scene.current_changed",
+      "summary": "Program scene changed",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "sceneName": {
+            "type": "string",
+            "description": "Name of the scene that was switched to"
+          },
+          "sceneUuid": {
+            "type": "string",
+            "description": "UUID of the scene that was switched to"
+          }
+        },
+        "required": [
+          "sceneName",
+          "sceneUuid"
+        ]
+      }
+    },
+    {
+      "name": "scene.preview_changed",
+      "summary": "Preview scene changed (studio mode)",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "sceneName": {
+            "type": "string",
+            "description": "Name of the scene that was switched to"
+          },
+          "sceneUuid": {
+            "type": "string",
+            "description": "UUID of the scene that was switched to"
+          }
+        },
+        "required": [
+          "sceneName",
+          "sceneUuid"
+        ]
+      }
+    },
+    {
+      "name": "scene.list_changed",
+      "summary": "Scene list changed",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "scenes": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Updated array of scenes"
+          }
+        },
+        "required": [
+          "scenes"
+        ]
+      }
+    },
+    {
+      "name": "scene.created",
+      "summary": "A scene was created",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "sceneName": {
+            "type": "string",
+            "description": "Name of the new scene"
+          },
+          "sceneUuid": {
+            "type": "string",
+            "description": "UUID of the new scene"
+          },
+          "isGroup": {
+            "type": "boolean",
+            "description": "Whether the new scene is a group"
+          }
+        },
+        "required": [
+          "sceneName",
+          "sceneUuid",
+          "isGroup"
+        ]
+      }
+    },
+    {
+      "name": "scene.removed",
+      "summary": "A scene was removed",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "sceneName": {
+            "type": "string",
+            "description": "Name of the removed scene"
+          },
+          "sceneUuid": {
+            "type": "string",
+            "description": "UUID of the removed scene"
+          },
+          "isGroup": {
+            "type": "boolean",
+            "description": "Whether the scene was a group"
+          }
+        },
+        "required": [
+          "sceneName",
+          "sceneUuid",
+          "isGroup"
+        ]
+      }
+    },
+    {
+      "name": "scene.name_changed",
+      "summary": "A scene was renamed",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "sceneUuid": {
+            "type": "string",
+            "description": "UUID of the scene"
+          },
+          "oldSceneName": {
+            "type": "string",
+            "description": "Old name of the scene"
+          },
+          "sceneName": {
+            "type": "string",
+            "description": "New name of the scene"
+          }
+        },
+        "required": [
+          "sceneUuid",
+          "oldSceneName",
+          "sceneName"
+        ]
+      }
+    },
+    {
+      "name": "scene_item.enable_state_changed",
+      "summary": "A scene item was shown or hidden",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "sceneName": {
+            "type": "string",
+            "description": "Name of the scene the item is in"
+          },
+          "sceneUuid": {
+            "type": "string",
+            "description": "UUID of the scene the item is in"
+          },
+          "sceneItemId": {
+            "type": "number",
+            "description": "Numeric ID of the scene item"
+          },
+          "sceneItemEnabled": {
+            "type": "boolean",
+            "description": "Whether the scene item is enabled (visible)"
+          }
+        },
+        "required": [
+          "sceneName",
+          "sceneUuid",
+          "sceneItemId",
+          "sceneItemEnabled"
+        ]
+      }
+    },
+    {
+      "name": "input.mute_state_changed",
+      "summary": "An input was muted or unmuted",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "inputName": {
+            "type": "string",
+            "description": "Name of the input"
+          },
+          "inputUuid": {
+            "type": "string",
+            "description": "UUID of the input"
+          },
+          "inputMuted": {
+            "type": "boolean",
+            "description": "Whether the input is muted"
+          }
+        },
+        "required": [
+          "inputName",
+          "inputUuid",
+          "inputMuted"
+        ]
+      }
+    },
+    {
+      "name": "input.volume_changed",
+      "summary": "An input volume changed",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "inputName": {
+            "type": "string",
+            "description": "Name of the input"
+          },
+          "inputUuid": {
+            "type": "string",
+            "description": "UUID of the input"
+          },
+          "inputVolumeMul": {
+            "type": "number",
+            "description": "New volume level multiplier"
+          },
+          "inputVolumeDb": {
+            "type": "number",
+            "description": "New volume level in dB"
+          }
+        },
+        "required": [
+          "inputName",
+          "inputUuid",
+          "inputVolumeMul",
+          "inputVolumeDb"
+        ]
+      }
+    },
+    {
+      "name": "input.created",
+      "summary": "An input was created",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "inputName": {
+            "type": "string",
+            "description": "Name of the input"
+          },
+          "inputUuid": {
+            "type": "string",
+            "description": "UUID of the input"
+          },
+          "inputKind": {
+            "type": "string",
+            "description": "The kind of the input"
+          },
+          "unversionedInputKind": {
+            "type": "string",
+            "description": "The unversioned kind of input (aka no `_v2` stuff)"
+          },
+          "inputKindCaps": {
+            "type": "number",
+            "description": "Bitflag value for the caps that an input supports. See obs_source_info.output_flags in the libobs docs"
+          },
+          "inputSettings": {
+            "type": "object",
+            "description": "The settings configured to the input when it was created"
+          },
+          "defaultInputSettings": {
+            "type": "object",
+            "description": "The default settings for the input"
+          }
+        },
+        "required": [
+          "inputName",
+          "inputUuid",
+          "inputKind",
+          "unversionedInputKind",
+          "inputKindCaps",
+          "inputSettings",
+          "defaultInputSettings"
+        ]
+      }
+    },
+    {
+      "name": "input.removed",
+      "summary": "An input was removed",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "inputName": {
+            "type": "string",
+            "description": "Name of the input"
+          },
+          "inputUuid": {
+            "type": "string",
+            "description": "UUID of the input"
+          }
+        },
+        "required": [
+          "inputName",
+          "inputUuid"
+        ]
+      }
+    },
+    {
+      "name": "input.name_changed",
+      "summary": "An input was renamed",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "inputUuid": {
+            "type": "string",
+            "description": "UUID of the input"
+          },
+          "oldInputName": {
+            "type": "string",
+            "description": "Old name of the input"
+          },
+          "inputName": {
+            "type": "string",
+            "description": "New name of the input"
+          }
+        },
+        "required": [
+          "inputUuid",
+          "oldInputName",
+          "inputName"
+        ]
+      }
+    },
+    {
+      "name": "stream.state_changed",
+      "summary": "Stream output state changed",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "outputActive": {
+            "type": "boolean",
+            "description": "Whether the output is active"
+          },
+          "outputState": {
+            "type": "string",
+            "description": "The specific state of the output"
+          }
+        },
+        "required": [
+          "outputActive",
+          "outputState"
+        ]
+      }
+    },
+    {
+      "name": "record.state_changed",
+      "summary": "Record output state changed",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "outputActive": {
+            "type": "boolean",
+            "description": "Whether the output is active"
+          },
+          "outputState": {
+            "type": "string",
+            "description": "The specific state of the output"
+          },
+          "outputPath": {
+            "type": "string",
+            "description": "File name for the saved recording, if record stopped. `null` otherwise"
+          }
+        },
+        "required": [
+          "outputActive",
+          "outputState",
+          "outputPath"
+        ]
+      }
+    },
+    {
+      "name": "replay_buffer.state_changed",
+      "summary": "Replay buffer state changed",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "outputActive": {
+            "type": "boolean",
+            "description": "Whether the output is active"
+          },
+          "outputState": {
+            "type": "string",
+            "description": "The specific state of the output"
+          }
+        },
+        "required": [
+          "outputActive",
+          "outputState"
+        ]
+      }
+    },
+    {
+      "name": "transition.current_changed",
+      "summary": "Current scene transition changed",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "transitionName": {
+            "type": "string",
+            "description": "Name of the new transition"
+          },
+          "transitionUuid": {
+            "type": "string",
+            "description": "UUID of the new transition"
+          }
+        },
+        "required": [
+          "transitionName",
+          "transitionUuid"
+        ]
+      }
+    },
+    {
+      "name": "transition.started",
+      "summary": "A scene transition started",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "transitionName": {
+            "type": "string",
+            "description": "Scene transition name"
+          },
+          "transitionUuid": {
+            "type": "string",
+            "description": "Scene transition UUID"
+          }
+        },
+        "required": [
+          "transitionName",
+          "transitionUuid"
+        ]
+      }
+    },
+    {
+      "name": "transition.ended",
+      "summary": "A scene transition ended",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "transitionName": {
+            "type": "string",
+            "description": "Scene transition name"
+          },
+          "transitionUuid": {
+            "type": "string",
+            "description": "Scene transition UUID"
+          }
+        },
+        "required": [
+          "transitionName",
+          "transitionUuid"
+        ]
+      }
+    },
+    {
+      "name": "filter.enable_state_changed",
+      "summary": "A source filter was enabled or disabled",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "sourceName": {
+            "type": "string",
+            "description": "Name of the source the filter is on"
+          },
+          "filterName": {
+            "type": "string",
+            "description": "Name of the filter"
+          },
+          "filterEnabled": {
+            "type": "boolean",
+            "description": "Whether the filter is enabled"
+          }
+        },
+        "required": [
+          "sourceName",
+          "filterName",
+          "filterEnabled"
+        ]
+      }
+    },
+    {
+      "name": "studio_mode.state_changed",
+      "summary": "Studio mode was enabled or disabled",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "studioModeEnabled": {
+            "type": "boolean",
+            "description": "True == Enabled, False == Disabled"
+          }
+        },
+        "required": [
+          "studioModeEnabled"
+        ]
+      }
+    },
+    {
+      "name": "virtual_cam.state_changed",
+      "summary": "Virtual camera state changed",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "outputActive": {
+            "type": "boolean",
+            "description": "Whether the output is active"
+          },
+          "outputState": {
+            "type": "string",
+            "description": "The specific state of the output"
+          }
+        },
+        "required": [
+          "outputActive",
+          "outputState"
+        ]
+      }
+    },
+    {
+      "name": "exit.started",
+      "summary": "OBS is shutting down",
+      "payload": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

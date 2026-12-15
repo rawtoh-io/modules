@@ -1,0 +1,14 @@
+{
+  "name": "@module-x/shared",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./validation": "./src/validation.ts"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

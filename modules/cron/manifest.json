@@ -1,0 +1,72 @@
+{
+  "openrpc": "1.3.2",
+  "info": {
+    "title": "Cron",
+    "version": "0.1.0"
+  },
+  "methods": [
+    {
+      "name": "cron.list",
+      "summary": "List the crons configured on this instance, with their next run",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Cron name"
+              },
+              "schedule": {
+                "type": "string",
+                "description": "Cron expression"
+              },
+              "timezone": {
+                "type": "string",
+                "description": "IANA timezone"
+              },
+              "next_run": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "Next run, epoch in milliseconds"
+              }
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    }
+  ],
+  "x-events": [
+    {
+      "name": "cron.tick",
+      "summary": "Emitted each time a cron fires. Branch on payload.name to tell crons apart",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the cron that fired"
+          },
+          "schedule": {
+            "type": "string",
+            "description": "Cron expression"
+          },
+          "timezone": {
+            "type": "string",
+            "description": "IANA timezone the schedule is evaluated in"
+          },
+          "timestamp": {
+            "type": "integer",
+            "description": "Epoch in milliseconds"
+          }
+        }
+      }
+    }
+  ]
+}

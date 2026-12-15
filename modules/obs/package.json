@@ -1,0 +1,17 @@
+{
+  "name": "@rawtoh/obs",
+  "private": true,
+  "scripts": {
+    "dev": "bun run --filter '@rawtoh/obs-*' dev",
+    "dev:api": "bun run --filter @rawtoh/obs-api dev",
+    "dev:web": "bun run --filter @rawtoh/obs-web dev",
+    "build": "bun run --filter @rawtoh/obs-web build",
+    "lint": "bun run --filter @rawtoh/obs-web lint",
+    "format": "bun run --filter @rawtoh/obs-web format",
+    "typecheck": "bun run --filter '@rawtoh/obs-*' typecheck",
+    "db:generate": "bun run --filter @rawtoh/obs-api db:generate",
+    "db:migrate": "bun run --filter @rawtoh/obs-api db:migrate",
+    "db:push": "bun run --filter @rawtoh/obs-api db:push",
+    "db:studio": "bun run --filter @rawtoh/obs-api db:studio"
+  }
+}

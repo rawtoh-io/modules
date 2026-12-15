@@ -1,0 +1,15 @@
+# Non-sensitive configuration. $DOMAIN is substituted at apply time.
+# Rawtoh platform URLs point at the public hostnames (users sign in by
+# cookie SSO — no OAuth client) except RAWTOH_WS_URL, which uses in-cluster DNS.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cron-config
+  namespace: rawtoh
+data:
+  PUBLIC_DOMAIN: cron.$DOMAIN
+  APP_URL: https://cron.$DOMAIN
+  # Rawtoh platform
+  RAWTOH_ISSUER: https://app.$DOMAIN/api/auth
+  RAWTOH_APP_URL: https://app.$DOMAIN
+  RAWTOH_WS_URL: ws://rpc:10006

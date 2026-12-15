@@ -1,0 +1,17 @@
+# External reverse proxy mode — joins an existing Docker network so your
+# own reverse proxy (Caddy, Traefik, ...) can reach the API and the SPA.
+#
+#   PROXY_NETWORK=<your-network>   # in .env
+#
+# Proxy configuration:
+#   /api/*, /callback*  → http://discord-api:11000
+#   everything else     → http://discord-web:80 (nginx, SPA fallback)
+# Caddy equivalent: see the site block in caddy/module-discord.caddy.
+#
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.proxy.yml up -d --build
+
+networks:
+  default:
+    name: ${PROXY_NETWORK:?PROXY_NETWORK is required}
+    external: true

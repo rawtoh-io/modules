@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: postgres-discord
+    ports:
+      - "11002:5432"
+    environment:
+      POSTGRES_USER: rawtoh
+      POSTGRES_PASSWORD: rawtoh
+      POSTGRES_DB: discord
+    volumes:
+      - postgres-discord-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  postgres-discord-data:
