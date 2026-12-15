@@ -4,6 +4,7 @@ import {
   JSONRPCServer,
   JSONRPCServerAndClient,
 } from "json-rpc-2.0"
+import type { HubMethod, HubMethods, HubNotifications } from "./protocol"
 
 /** One JSON-RPC 2.0 session over a WebSocket to the hub, with a ping watchdog. */
 export class WsClient {
@@ -98,11 +99,20 @@ export class WsClient {
     })
   }
 
-  request(method: string, params?: unknown): PromiseLike<unknown> {
-    return this.rpc.request(method, params)
+  /** Call the hub. Only its own methods exist there: see `HubMethods`. */
+  request<M extends HubMethod>(
+    method: M,
+    params: HubMethods[M]["params"]
+  ): PromiseLike<HubMethods[M]["result"]> {
+    return this.rpc.request(method, params) as PromiseLike<
+      HubMethods[M]["result"]
+    >
   }
 
-  notify(method: string, params?: unknown): void {
+  notify<M extends keyof HubNotifications>(
+    method: M,
+    params: HubNotifications[M]
+  ): void {
     try {
       this.rpc.notify(method, params)
     } catch {

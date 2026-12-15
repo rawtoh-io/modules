@@ -1,4 +1,5 @@
 import { signChallenge, type RawtohIdentity } from "./identity"
+import type { HubMethods } from "./protocol"
 import { WsClient } from "./ws"
 
 // Close codes sent by the hub (rawtoh-io/app: `apps/rpc/src/bridge.rs`).
@@ -97,10 +98,12 @@ export class HubConnection {
 
     // The hub issues a nonce, we sign it with the key generated at enrollment.
     // Both calls must land inside the hub's 5s registration window.
-    const challenge = (await client.request("session.challenge", {
-      instance_id: identity.instanceId,
-    })) as { nonce?: string }
-    if (!challenge?.nonce) {
+    // Typed, not trusted: the answer is still checked.
+    const challenge: Partial<HubMethods["session.challenge"]["result"]> | null =
+      await client.request("session.challenge", {
+        instance_id: identity.instanceId,
+      })
+    if (typeof challenge?.nonce !== "string") {
       client.close()
       throw new Error("Hub returned no challenge")
     }

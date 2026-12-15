@@ -14,6 +14,7 @@ use tokio::sync::watch;
 
 use crate::error::{Error, RpcError};
 use crate::identity::{Identity, sign_challenge};
+use crate::protocol::{EventSubscription, SessionChallenge, SessionRegister, module_method};
 use crate::ws::{Dispatcher, WsClient};
 
 // Close codes sent by the hub (rawtoh-io/app: `apps/rpc/src/bridge.rs`).
@@ -135,11 +136,15 @@ impl HubConnection {
         };
         let subs = self.inner.subscriptions.lock().unwrap();
         for (subscription, _) in subs.iter().filter(|(_, n)| *n == event) {
-            let mut params = json!({ "subscription": subscription, "result": result });
-            if let Some(user) = emitted_by {
-                params["emitted_by"] = json!(user);
+            let params = EventSubscription {
+                subscription,
+                result: &result,
+                emitted_by,
+            };
+            match serde_json::to_value(&params) {
+                Ok(params) => client.notify(EventSubscription::METHOD, params),
+                Err(e) => log::error!("event {event} not serializable: {e}"),
             }
-            client.notify("event.subscription", params);
         }
     }
 }
@@ -171,8 +176,8 @@ impl Inner {
 
     async fn dispatch(self: Arc<Self>, method: &str, params: Value) -> Result<Value, RpcError> {
         match method {
-            "ping" => Ok(json!({ "pong": true })),
-            "event.subscribe" => {
+            module_method::PING => Ok(json!({ "pong": true })),
+            module_method::EVENT_SUBSCRIBE => {
                 // Params are positional: [event_name, params?].
                 let Some(name) = params.get(0).and_then(Value::as_str) else {
                     return Ok(Value::Null);
@@ -197,7 +202,7 @@ impl Inner {
                 self.log(&format!("Subscribed to \"{name}\" -> {id}"));
                 Ok(Value::String(id))
             }
-            "event.unsubscribe" => {
+            module_method::EVENT_UNSUBSCRIBE => {
                 if let Some(id) = params.get(0).and_then(Value::as_str) {
                     let removed = self.subscriptions.lock().unwrap().remove(id);
                     if let Some(name) = removed {
@@ -227,26 +232,19 @@ impl Inner {
         // The hub issues a nonce, we sign it with the key generated at enrollment.
         // Both calls must land inside the hub's 5s registration window.
         let challenge = client
-            .request(
-                "session.challenge",
-                json!({ "instance_id": identity.instance_id }),
-            )
-            .await?;
-        let Some(nonce) = challenge.get("nonce").and_then(Value::as_str) else {
-            client.close();
-            return Err(Error::Protocol("Hub returned no challenge"));
-        };
+            .call(&SessionChallenge {
+                instance_id: &identity.instance_id,
+            })
+            .await
+            .inspect_err(|_| client.close())?;
 
         let registered = client
-            .request(
-                "session.register",
-                json!({
-                    "instance_id": identity.instance_id,
-                    "signature": sign_challenge(identity, nonce)?,
-                }),
-            )
+            .call(&SessionRegister {
+                instance_id: &identity.instance_id,
+                signature: &sign_challenge(identity, &challenge.nonce)?,
+            })
             .await?;
-        if registered != Value::Bool(true) {
+        if !registered {
             client.close();
             return Err(Error::Protocol("Registration rejected"));
         }

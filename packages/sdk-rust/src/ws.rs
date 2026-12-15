@@ -14,6 +14,7 @@ use tokio_tungstenite::connect_async;
 use tokio_tungstenite::tungstenite::Message;
 
 use crate::error::{Error, RpcError};
+use crate::protocol::{HubRequest, Ping};
 
 /// WebSocket close code, `None` when the socket died without a close frame.
 pub type CloseCode = Option<u16>;
@@ -129,8 +130,8 @@ impl WsClient {
                     _ = wait_closed(&mut closed_rx) => return,
                 }
                 let ok = matches!(
-                    tokio::time::timeout(PING_TIMEOUT, pinger.request("ping", json!({}))).await,
-                    Ok(Ok(Value::String(s))) if s == "pong"
+                    tokio::time::timeout(PING_TIMEOUT, pinger.call(&Ping {})).await,
+                    Ok(Ok(s)) if s == "pong"
                 );
                 if !ok {
                     log::warn!("[ws] Ping failed, closing");
@@ -177,6 +178,14 @@ impl WsClient {
             None => Ok(msg.get("result").cloned().unwrap_or(Value::Null)),
         };
         let _ = tx.send(outcome);
+    }
+
+    /// Call one of the hub's own methods (see [`crate::protocol`]), typed both ways.
+    pub async fn call<R: HubRequest>(&self, request: &R) -> Result<R::Response, Error> {
+        let result = self
+            .request(R::METHOD, serde_json::to_value(request)?)
+            .await?;
+        Ok(serde_json::from_value(result)?)
     }
 
     pub async fn request(&self, method: &str, params: Value) -> Result<Value, Error> {

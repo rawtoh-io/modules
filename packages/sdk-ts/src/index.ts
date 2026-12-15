@@ -1,10 +1,18 @@
-export { enroll, InstallError, installInstance, signChallenge } from "./identity"
-export type {
-  EnrollResult,
-  InstallErrorCode,
-  RawtohIdentity,
+export {
+  enroll,
+  InstallError,
+  installInstance,
+  signChallenge,
 } from "./identity"
+export type { EnrollResult, InstallErrorCode, RawtohIdentity } from "./identity"
 export { WsClient } from "./ws"
+export type {
+  HubMethod,
+  HubMethods,
+  HubNotifications,
+  ModuleMethod,
+  ModuleMethods,
+} from "./protocol"
 export {
   CLOSE_DISCONNECT_REQUESTED,
   CLOSE_KEY_ROTATED,

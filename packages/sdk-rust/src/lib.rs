@@ -9,6 +9,7 @@ mod base64url;
 mod error;
 mod hub;
 mod identity;
+pub mod protocol;
 mod ws;
 
 pub use error::{Error, RpcError};
