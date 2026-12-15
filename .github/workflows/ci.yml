@@ -86,19 +86,21 @@ jobs:
 
           images=()
           modules=()
-          # Deployed modules are the ones with a Dockerfile; local modules
+          # Deployed modules are the ones with k8s manifests; local modules
           # (Rust binaries, web-midi) ship through release.yml instead.
+          # Images are built from the shared docker/{api,web}.Dockerfile and
+          # manifests from the shared deploy/k8s/module component.
           for dir in modules/*/; do
             m=$(basename "$dir")
-            [ -f "$dir/apps/api/Dockerfile" ] || continue
+            [ -f "$dir/deploy/k8s/kustomization.yaml" ] || continue
             deploy=false
-            if matches "^(modules/$m/(apps/api|packages)/|packages/sdk-ts/)"; then
+            if matches "^(modules/$m/(apps/api|packages)/|packages/sdk-ts/|docker/api\.Dockerfile$)"; then
               images+=("{\"module\":\"$m\",\"image\":\"api\"}"); deploy=true
             fi
-            if matches "^(modules/$m/(apps/web|packages)/|packages/ui/)"; then
+            if matches "^(modules/$m/(apps/web|packages)/|packages/ui/|docker/web\.Dockerfile$)"; then
               images+=("{\"module\":\"$m\",\"image\":\"web\"}"); deploy=true
             fi
-            matches "^modules/$m/deploy/" && deploy=true
+            matches "^(modules/$m/deploy/|deploy/k8s/module/)" && deploy=true
             [ "$deploy" = true ] && modules+=("$m")
           done
 
@@ -136,7 +138,8 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: .
-          file: modules/${{ matrix.module }}/apps/${{ matrix.image }}/Dockerfile
+          file: docker/${{ matrix.image }}.Dockerfile
+          build-args: MODULE=${{ matrix.module }}
           push: true
           tags: |
             ${{ env.REGISTRY }}/module-${{ matrix.module }}-${{ matrix.image }}:production

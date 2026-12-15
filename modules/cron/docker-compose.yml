@@ -41,7 +41,9 @@ services:
   cron-api:
     build:
       context: ../..
-      dockerfile: modules/cron/apps/api/Dockerfile
+      dockerfile: docker/api.Dockerfile
+      args:
+        MODULE: cron
     image: ghcr.io/rawtoh-io/module-cron-api:${IMAGE_TAG:-production}
     restart: unless-stopped
     environment:
@@ -77,7 +79,9 @@ services:
   cron-web:
     build:
       context: ../..
-      dockerfile: modules/cron/apps/web/Dockerfile
+      dockerfile: docker/web.Dockerfile
+      args:
+        MODULE: cron
     image: ghcr.io/rawtoh-io/module-cron-web:${IMAGE_TAG:-production}
     restart: unless-stopped
 

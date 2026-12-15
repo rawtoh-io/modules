@@ -41,7 +41,9 @@ services:
   obs-api:
     build:
       context: ../..
-      dockerfile: modules/obs/apps/api/Dockerfile
+      dockerfile: docker/api.Dockerfile
+      args:
+        MODULE: obs
     image: ghcr.io/rawtoh-io/module-obs-api:${IMAGE_TAG:-production}
     restart: unless-stopped
     environment:
@@ -77,7 +79,9 @@ services:
   obs-web:
     build:
       context: ../..
-      dockerfile: modules/obs/apps/web/Dockerfile
+      dockerfile: docker/web.Dockerfile
+      args:
+        MODULE: obs
     image: ghcr.io/rawtoh-io/module-obs-web:${IMAGE_TAG:-production}
     restart: unless-stopped
 

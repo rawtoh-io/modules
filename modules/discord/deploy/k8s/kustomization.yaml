@@ -1,19 +1,34 @@
 # Module Discord — k3s manifests. Deploys into the shared `rawtoh` namespace
 # of the main Rawtoh cluster (see DEPLOYMENT.md in rawtoh-io/app).
+# The Deployments, Services, Ingress and ConfigMap come from the shared
+# component in deploy/k8s/module; this file only carries what is specific.
 #
 # Apply (CI does exactly this):
 #   export DOMAIN=rawtoh.io
 #   kubectl kustomize deploy/k8s | envsubst '$DOMAIN' | kubectl apply -f -
 #
 # Secrets are NOT here: created once from bootstrap/secrets.example.yaml.
+#
+# Keep discord-api at 1 replica (the shared component does): besides the
+# startup migrations, it holds the single Discord gateway session — a second
+# replica would deliver every event twice.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - configmap.yaml
-  - api.yaml
-  - web.yaml
-  - ingress.yaml
+  - values.yaml
+components:
+  - ../../../../deploy/k8s/module
 labels:
   - pairs:
       app.kubernetes.io/part-of: module-discord
     includeSelectors: true
+patches:
+  - patch: |-
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: discord-config
+        namespace: rawtoh
+      data:
+        # Global Rawtoh Discord app — register this URL as a redirect in the Developer Portal
+        DISCORD_REDIRECT_URI: https://discord.$DOMAIN/callback/discord

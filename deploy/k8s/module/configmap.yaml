@@ -1,0 +1,17 @@
+# Non-sensitive configuration. $DOMAIN is substituted at apply time.
+# Rawtoh platform URLs point at the public hostnames (users sign in by
+# cookie SSO — no OAuth client) except RAWTOH_WS_URL, which uses in-cluster DNS.
+# Module-specific keys (e.g. <PROVIDER>_REDIRECT_URI) are patched in by the
+# module's own kustomization.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: MODULE-config
+  namespace: rawtoh
+data:
+  PUBLIC_DOMAIN: MODULE.$DOMAIN
+  APP_URL: https://MODULE.$DOMAIN
+  # Rawtoh platform
+  RAWTOH_ISSUER: https://app.$DOMAIN/api/auth
+  RAWTOH_APP_URL: https://app.$DOMAIN
+  RAWTOH_WS_URL: ws://rpc:10006

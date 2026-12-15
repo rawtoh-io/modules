@@ -42,7 +42,9 @@ services:
   twitch-api:
     build:
       context: ../..
-      dockerfile: modules/twitch/apps/api/Dockerfile
+      dockerfile: docker/api.Dockerfile
+      args:
+        MODULE: twitch
     image: ghcr.io/rawtoh-io/module-twitch-api:${IMAGE_TAG:-production}
     restart: unless-stopped
     environment:
@@ -81,7 +83,9 @@ services:
   twitch-web:
     build:
       context: ../..
-      dockerfile: modules/twitch/apps/web/Dockerfile
+      dockerfile: docker/web.Dockerfile
+      args:
+        MODULE: twitch
     image: ghcr.io/rawtoh-io/module-twitch-web:${IMAGE_TAG:-production}
     restart: unless-stopped
 

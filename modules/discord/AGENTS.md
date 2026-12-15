@@ -44,11 +44,9 @@ module-discord/
 │   │
 │   └── web/                     # React 19 + Vite frontend
 │       └── src/
-│           ├── main.tsx         # Render, QueryClient, AuthProvider, Router
+│           ├── main.tsx         # Render, QueryClient, AuthProvider, Router (UI primitives, auth, shell: @rawtoh/module-ui)
 │           ├── api/client.ts    # Ky HTTP client
-│           ├── hooks/           # use-auth, use-accounts
-│           ├── components/      # Login, theme-provider
-│           ├── components/ui/   # UI primitives (shadcn/Radix + Tailwind)
+│           ├── hooks/           # use-accounts
 │           └── routes/          # File-based routing (TanStack)
 │               ├── index.tsx                    # Organizations list
 │               └── o/$orgSlug/index.tsx         # Server management
@@ -60,7 +58,7 @@ module-discord/
 │
 ├── Caddyfile                  # Standalone entry point (imports caddy/module-discord.caddy)
 ├── caddy/module-discord.caddy  # Caddy site block (SPA reverse-proxied to the nginx container)
-├── deploy/k8s/                # k3s manifests (kustomize, $DOMAIN templated via envsubst)
+├── deploy/k8s/                # k3s overlay: values + specific config on the shared deploy/k8s/module component
 ├── docker-compose.yml         # Production stack (base)
 ├── docker-compose.caddy.yml   # Standalone override (adds Caddy, TLS)
 ├── docker-compose.proxy.yml   # External reverse proxy override (PROXY_NETWORK)
@@ -80,7 +78,7 @@ module-discord/
 
 | Element | Convention | Example |
 |---------|-----------|---------|
-| Files | kebab-case | `use-auth.tsx`, `use-accounts.ts` |
+| Files | kebab-case | `use-accounts.ts` |
 | Variables, functions | camelCase | `orgId`, `listConfigs`, `reconnectAccount` |
 | Types, components | PascalCase | `Account`, `HubConnection`, `WsClient` |
 | Hooks | `use` + camelCase | `useAuth`, `useAccounts`, `useInstallAccount` |
@@ -224,7 +222,7 @@ Step-by-step setup: **[DEPLOYMENT.md](DEPLOYMENT.md)** (DNS, GitHub secrets/vari
 
 The SPA is a self-contained `nginx:alpine` image (build copied in, SPA fallback + CSP in `apps/web/nginx/`), reverse-proxied with the API by the layer in front. Images are built by GitHub Actions → `ghcr.io/rawtoh-io/module-discord-<api|web>:production` (+ `:production-<sha7>`; pin `IMAGE_TAG` to roll back).
 
-**Production (rawtoh.io): k3s** — kustomize manifests in `deploy/k8s/`, deployed into the shared `rawtoh` namespace of the main cluster. CI applies them on push to `main` (`kubectl kustomize deploy/k8s | envsubst '$DOMAIN' | kubectl apply -f -` + rollout restart of changed deployments; secrets: `KUBE_CONFIG`, variable: `DOMAIN`). TLS via the cluster's `letsencrypt-prod` ClusterIssuer, security headers via the shared `rawtoh-security-headers@kubernetescrd` Traefik middleware (CSP is set by the web nginx). Secrets (`discord-secrets`) are created once manually from `deploy/k8s/bootstrap/secrets.example.yaml`. The module reaches the platform in-cluster: `ws://rpc:10006` (WS hub), database `discord` on the platform's `postgres` pod (created once, see DEPLOYMENT.md).
+**Production (rawtoh.io): k3s** — kustomize overlay in `deploy/k8s/` (shared manifests: `deploy/k8s/module/` at the repository root), deployed into the shared `rawtoh` namespace of the main cluster. CI applies them on push to `main` (`kubectl kustomize deploy/k8s | envsubst '$DOMAIN' | kubectl apply -f -` + rollout restart of changed deployments; secrets: `KUBE_CONFIG`, variable: `DOMAIN`). TLS via the cluster's `letsencrypt-prod` ClusterIssuer, security headers via the shared `rawtoh-security-headers@kubernetescrd` Traefik middleware (CSP is set by the web nginx). Secrets (`discord-secrets`) are created once manually from `deploy/k8s/bootstrap/secrets.example.yaml`. The module reaches the platform in-cluster: `ws://rpc:10006` (WS hub), database `discord` on the platform's `postgres` pod (created once, see DEPLOYMENT.md).
 
 **Self-hosting (Docker Compose):**
 

@@ -49,7 +49,7 @@ Local Rust modules are released by `.github/workflows/release.yml`: a tag
 macOS and Windows.
 
 Docker images are built from the repository root:
-`docker build -f modules/twitch/apps/api/Dockerfile .`
+`docker build -f docker/api.Dockerfile --build-arg MODULE=twitch .`
 
 ## License
 

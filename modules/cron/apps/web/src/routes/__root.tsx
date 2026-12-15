@@ -1,32 +1,8 @@
-import { Outlet, createRootRoute } from '@tanstack/react-router'
-import { ThemeProvider } from '@/components/theme-provider'
-import { useAuth } from '@/hooks/use-auth'
-import { Login } from '@/components/Login'
-import { Toaster } from '@/components/ui/sonner'
+import { createRootRoute } from '@tanstack/react-router'
+import { ModuleRoot } from '@rawtoh/module-ui'
 
 import '../styles.css'
 
 export const Route = createRootRoute({
-  component: RootComponent,
+  component: () => <ModuleRoot title="Cron" description="Sign in to manage your scheduled triggers" />,
 })
-
-function RootComponent() {
-  const { user, loading } = useAuth()
-
-  if (loading) return <div className="flex items-center justify-center min-h-screen text-muted-foreground">Loading...</div>
-
-  if (!user) {
-    return (
-      <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-        <Login />
-      </ThemeProvider>
-    )
-  }
-
-  return (
-    <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-      <Outlet />
-      <Toaster />
-    </ThemeProvider>
-  )
-}
