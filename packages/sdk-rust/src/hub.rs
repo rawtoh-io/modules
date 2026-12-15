@@ -16,7 +16,7 @@ use crate::error::{Error, RpcError};
 use crate::identity::{Identity, sign_challenge};
 use crate::ws::{Dispatcher, WsClient};
 
-// Close codes sent by the hub. Mirrors `apps/rpc/src/close-codes.ts`.
+// Close codes sent by the hub (rawtoh-io/app: `apps/rpc/src/bridge.rs`).
 /// The user asked to disconnect this module. Do not reconnect.
 pub const CLOSE_DISCONNECT_REQUESTED: u16 = 4000;
 /// The instance was re-enrolled against another key pair. Do not reconnect.

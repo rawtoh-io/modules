@@ -4,8 +4,8 @@
 // anywhere. Enrollment binds the public half to a Rawtoh instance once; from
 // then on, connecting means signing a nonce the hub issues.
 //
-// The signed byte format is a protocol contract with the hub
-// (`packages/module-auth` there). Changing it here alone locks every module out.
+// The signed byte format is a protocol contract with the hub (rawtoh-io/app:
+// `apps/rpc/src/auth.rs`), pinned by `packages/protocol-fixtures`.
 
 use ed25519_dalek::{Signer, SigningKey};
 use serde::{Deserialize, Serialize};
@@ -102,7 +102,25 @@ mod tests {
     use super::*;
     use ed25519_dalek::{Signature, Verifier};
 
-    // The signed bytes are the contract with the hub's `packages/module-auth`.
+    /// The vector the hub's own tests verify (copy of rawtoh-io/app's
+    /// `packages/module-auth/fixtures/challenge-v1.json`).
+    #[test]
+    fn signs_the_shared_fixture_byte_for_byte() {
+        let f: serde_json::Value =
+            serde_json::from_str(include_str!("../../protocol-fixtures/challenge-v1.json"))
+                .unwrap();
+        let field = |k: &str| f[k].as_str().unwrap().to_string();
+        assert_eq!(field("context"), CHALLENGE_CONTEXT);
+        let identity = Identity {
+            instance_id: field("instance_id"),
+            private_key: field("private_key_seed"),
+        };
+        assert_eq!(
+            sign_challenge(&identity, &field("nonce")).unwrap(),
+            field("signature")
+        );
+    }
+
     #[test]
     fn signature_verifies_over_the_v1_format() {
         let seed = [7u8; 32];

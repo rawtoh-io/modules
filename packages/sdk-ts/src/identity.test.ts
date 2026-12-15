@@ -1,9 +1,19 @@
 import { describe, expect, test } from "bun:test"
 import { fromBase64Url, toBase64Url } from "./base64url"
+import fixture from "../../protocol-fixtures/challenge-v1.json"
 import { signChallenge } from "./identity"
 
-// The signed bytes are the contract with the hub's `packages/module-auth`.
 describe("signChallenge", () => {
+  // The vector the hub's own tests verify (copy of rawtoh-io/app's
+  // `packages/module-auth/fixtures/challenge-v1.json`).
+  test("signs the shared fixture byte for byte", async () => {
+    const identity = {
+      instanceId: fixture.instance_id,
+      privateKey: fixture.private_key_pkcs8,
+    }
+    expect(await signChallenge(identity, fixture.nonce)).toBe(fixture.signature)
+  })
+
   test("produces a signature the hub can verify over the v1 format", async () => {
     const pair = (await crypto.subtle.generateKey("Ed25519", true, [
       "sign",

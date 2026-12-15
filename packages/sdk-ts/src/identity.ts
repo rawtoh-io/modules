@@ -4,8 +4,8 @@
 // anywhere. Enrollment binds the public half to a Rawtoh instance once; from
 // then on, connecting means signing a nonce the hub issues.
 //
-// The signed byte format is a protocol contract with the hub
-// (`packages/module-auth` there). Changing it here alone locks every module out.
+// The signed byte format is a protocol contract with the hub (rawtoh-io/app:
+// `apps/rpc/src/auth.rs`), pinned by `packages/protocol-fixtures`.
 
 import { fromBase64Url, toBase64Url } from "./base64url"
 

@@ -1,0 +1,26 @@
+{
+  "$comment": "Wire contract of module registration. Read by packages/module-auth, apps/rpc (auth.rs) and, as a verbatim copy, by both SDKs in rawtoh-io/modules (packages/protocol-fixtures). Ed25519 is deterministic: the signature must come out byte for byte. Change all copies together.",
+  "context": "rawtoh-module-register:v1",
+  "private_key_seed": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+  "private_key_pkcs8": "MC4CAQAwBQYDK2VwBCIEIAcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcH",
+  "public_key": "6kpsY-KcUgq-9VB7Ey7F-ZVHdq6-vnuSQh7qaRRG0iw",
+  "instance_id": "inst_fixture",
+  "nonce": "bm9uY2UtZml4dHVyZS0wMDAwMDAwMDAwMDAwMDAwMDA",
+  "signature": "sAkS30vmQCnUEjNxXWGb0haq-tBfcmVjDwUDuAEceRqB-RCJ6RtleGOfsbxE_CsBPqfC_5F0jt5effV9hFzkDA",
+  "weak_public_keys": [
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA",
+    "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA",
+    "JuiVj8KyJ7BFw_SJ8u-Y8NXfrAXTxjM5sTgCiG1T_AU",
+    "JuiVj8KyJ7BFw_SJ8u-Y8NXfrAXTxjM5sTgCiG1T_IU",
+    "xxdqcD1N2E-6PAt2DRBnDyogU_osOczGTsf9d5KsA3o",
+    "xxdqcD1N2E-6PAt2DRBnDyogU_osOczGTsf9d5KsA_o",
+    "7P_______________________________________38",
+    "7P________________________________________8",
+    "7f_______________________________________38",
+    "7f________________________________________8",
+    "7v_______________________________________38",
+    "7v________________________________________8"
+  ]
+}

@@ -1,7 +1,7 @@
 import { signChallenge, type RawtohIdentity } from "./identity"
 import { WsClient } from "./ws"
 
-// Close codes sent by the hub. Mirrors `apps/rpc/src/close-codes.ts`.
+// Close codes sent by the hub (rawtoh-io/app: `apps/rpc/src/bridge.rs`).
 /** The user asked to disconnect this module. Do not reconnect. */
 export const CLOSE_DISCONNECT_REQUESTED = 4000
 /** The instance was re-enrolled against another key pair. Do not reconnect. */
