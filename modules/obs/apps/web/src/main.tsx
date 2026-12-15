@@ -1,7 +1,7 @@
 import ReactDOM from 'react-dom/client'
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { AuthProvider } from '@/hooks/use-auth'
+import { AuthProvider } from '@rawtoh/module-ui'
 import { routeTree } from './routeTree.gen'
 
 const queryClient = new QueryClient()

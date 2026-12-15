@@ -1,0 +1,12 @@
+# Module-specific values for the shared component (deploy/k8s/module).
+# Local config only: read by kustomize, never applied to the cluster.
+apiVersion: rawtoh.io/v1
+kind: ModuleValues
+metadata:
+  name: values
+  annotations:
+    config.kubernetes.io/local-config: "true"
+spec:
+  name: twitch
+  host: twitch.$DOMAIN
+  apiPort: 10600

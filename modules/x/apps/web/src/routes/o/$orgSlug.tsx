@@ -1,28 +1,7 @@
-import { createFileRoute, Outlet, useNavigate, useParams } from '@tanstack/react-router'
-import { ModuleShell } from '@rawtoh/module-ui'
-import { useAuth } from '@/hooks/use-auth'
+import { createFileRoute } from '@tanstack/react-router'
+import { OrgLayout } from '@rawtoh/module-ui'
 import { AtSignIcon } from 'lucide-react'
 
 export const Route = createFileRoute('/o/$orgSlug')({
-  component: RouteComponent,
+  component: () => <OrgLayout label="X accounts" icon={AtSignIcon} />,
 })
-
-function RouteComponent() {
-  const { orgSlug } = useParams({ strict: false })
-  const { user, logout } = useAuth()
-  const navigate = useNavigate()
-
-  return (
-    <ModuleShell
-      user={user ?? {}}
-      orgs={user?.organizations ?? []}
-      orgSlug={orgSlug}
-      nav={[{ label: 'X accounts', icon: AtSignIcon, to: `/o/${orgSlug}`, active: true }]}
-      onSelectOrg={(o) => navigate({ to: '/o/$orgSlug', params: { orgSlug: o.slug } })}
-      onLogout={logout}
-      resource="X accounts"
-    >
-      <Outlet />
-    </ModuleShell>
-  )
-}

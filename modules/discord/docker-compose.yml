@@ -42,7 +42,9 @@ services:
   discord-api:
     build:
       context: ../..
-      dockerfile: modules/discord/apps/api/Dockerfile
+      dockerfile: docker/api.Dockerfile
+      args:
+        MODULE: discord
     image: ghcr.io/rawtoh-io/module-discord-api:${IMAGE_TAG:-production}
     restart: unless-stopped
     environment:
@@ -82,7 +84,9 @@ services:
   discord-web:
     build:
       context: ../..
-      dockerfile: modules/discord/apps/web/Dockerfile
+      dockerfile: docker/web.Dockerfile
+      args:
+        MODULE: discord
     image: ghcr.io/rawtoh-io/module-discord-web:${IMAGE_TAG:-production}
     restart: unless-stopped
 

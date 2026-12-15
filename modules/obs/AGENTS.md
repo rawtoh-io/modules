@@ -69,7 +69,7 @@ module-obs/
 │   └── web/                     # React 19 + Vite frontend
 │       └── src/
 │           ├── lib/agent.ts     # AgentClient (1 WS/org) + ObsHandle (1 OBS conn/account)
-│           ├── hooks/           # use-auth, use-accounts, use-agent
+│           ├── hooks/           # use-accounts, use-agent
 │           └── routes/          # / (orgs), /o/$orgSlug (OBS accounts)
 ├── packages/shared/
 │   └── src/
@@ -164,7 +164,7 @@ Step-by-step setup: **[DEPLOYMENT.md](DEPLOYMENT.md)** (DNS, GitHub secrets/vari
 
 The SPA is a self-contained `nginx:alpine` image (build copied in, SPA fallback + CSP in `apps/web/nginx/`), reverse-proxied with the API by the layer in front. Images are built by GitHub Actions → `ghcr.io/rawtoh-io/module-obs-<api|web>:production` (+ `:production-<sha7>`).
 
-**Production (rawtoh.io): k3s** — kustomize manifests in `deploy/k8s/`, deployed into the shared `rawtoh` namespace of the main cluster. CI applies them on push to `main` (`kubectl kustomize deploy/k8s | envsubst '$DOMAIN' | kubectl apply -f -` + rollout restart of changed deployments; secrets: `KUBE_CONFIG`, variable: `DOMAIN`). TLS via the cluster's `letsencrypt-prod` ClusterIssuer, security headers via the shared `rawtoh-security-headers@kubernetescrd` Traefik middleware (CSP is set by the web nginx). Secrets (`obs-secrets`) are created once manually from `deploy/k8s/bootstrap/secrets.example.yaml`. The module reaches the platform in-cluster: `ws://rpc:10006` (WS hub), database `obs` on the platform's `postgres` pod (created once, see DEPLOYMENT.md).
+**Production (rawtoh.io): k3s** — kustomize overlay in `deploy/k8s/` (shared manifests: `deploy/k8s/module/` at the repository root), deployed into the shared `rawtoh` namespace of the main cluster. CI applies them on push to `main` (`kubectl kustomize deploy/k8s | envsubst '$DOMAIN' | kubectl apply -f -` + rollout restart of changed deployments; secrets: `KUBE_CONFIG`, variable: `DOMAIN`). TLS via the cluster's `letsencrypt-prod` ClusterIssuer, security headers via the shared `rawtoh-security-headers@kubernetescrd` Traefik middleware (CSP is set by the web nginx). Secrets (`obs-secrets`) are created once manually from `deploy/k8s/bootstrap/secrets.example.yaml`. The module reaches the platform in-cluster: `ws://rpc:10006` (WS hub), database `obs` on the platform's `postgres` pod (created once, see DEPLOYMENT.md).
 
 **Self-hosting (Docker Compose):**
 

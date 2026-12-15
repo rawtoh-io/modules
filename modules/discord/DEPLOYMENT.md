@@ -64,7 +64,7 @@ stringData:
 
 ### 6. Non-secret config
 
-**Where:** `deploy/k8s/configmap.yaml` — committed in git. Nothing to edit: `$DOMAIN` is substituted at apply time (`DISCORD_REDIRECT_URI` is derived automatically).
+**Where:** the shared `deploy/k8s/module/configmap.yaml` at the repository root, plus the module-specific keys patched in `deploy/k8s/kustomization.yaml` — committed in git. Nothing to edit: `$DOMAIN` is substituted at apply time (`DISCORD_REDIRECT_URI` is derived automatically).
 
 ### 7. Deploy
 

@@ -1,5 +1,7 @@
 # Module X — k3s manifests. Deploys into the shared `rawtoh` namespace
 # of the main Rawtoh cluster (see DEPLOYMENT.md in rawtoh-io/app).
+# The Deployments, Services, Ingress and ConfigMap come from the shared
+# component in deploy/k8s/module; this file only carries what is specific.
 #
 # Apply (CI does exactly this):
 #   export DOMAIN=rawtoh.io
@@ -9,11 +11,20 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - configmap.yaml
-  - api.yaml
-  - web.yaml
-  - ingress.yaml
+  - values.yaml
+components:
+  - ../../../../deploy/k8s/module
 labels:
   - pairs:
       app.kubernetes.io/part-of: module-x
     includeSelectors: true
+patches:
+  - patch: |-
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: x-config
+        namespace: rawtoh
+      data:
+        # X OAuth — no global app: each org enters its own client id/secret (BYOK)
+        X_REDIRECT_URI: https://x.$DOMAIN/callback/x

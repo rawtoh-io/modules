@@ -42,7 +42,9 @@ services:
   x-api:
     build:
       context: ../..
-      dockerfile: modules/x/apps/api/Dockerfile
+      dockerfile: docker/api.Dockerfile
+      args:
+        MODULE: x
     image: ghcr.io/rawtoh-io/module-x-api:${IMAGE_TAG:-production}
     restart: unless-stopped
     environment:
@@ -79,7 +81,9 @@ services:
   x-web:
     build:
       context: ../..
-      dockerfile: modules/x/apps/web/Dockerfile
+      dockerfile: docker/web.Dockerfile
+      args:
+        MODULE: x
     image: ghcr.io/rawtoh-io/module-x-web:${IMAGE_TAG:-production}
     restart: unless-stopped
 

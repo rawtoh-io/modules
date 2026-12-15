@@ -1,0 +1,87 @@
+# Shared k3s manifests for a deployed module (API + SPA + Ingress + config),
+# in the shared `rawtoh` namespace. Each module includes this component from
+# modules/<name>/deploy/k8s/kustomization.yaml and provides a `ModuleValues`
+# resource (local-config, never applied) with its name, host and API port:
+#
+#   apiVersion: rawtoh.io/v1
+#   kind: ModuleValues
+#   metadata:
+#     name: values
+#     annotations:
+#       config.kubernetes.io/local-config: "true"
+#   spec:
+#     name: twitch            # → twitch-api, twitch-web, twitch-config, twitch-tls, ...
+#     host: twitch.$DOMAIN    # $DOMAIN is substituted at apply time
+#     apiPort: 10600
+#
+# The placeholders (MODULE, MODULE.$DOMAIN, port 10600) are replaced from it,
+# so rendered names/selectors are exactly the per-module ones — Deployment
+# selectors are immutable, they must never change.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - configmap.yaml
+  - api.yaml
+  - web.yaml
+  - ingress.yaml
+# Order matters: targets are selected by their placeholder name, so names
+# are rewritten last.
+replacements:
+  # MODULE.$DOMAIN
+  - source: { kind: ModuleValues, fieldPath: spec.host }
+    targets:
+      - select: { kind: Ingress }
+        fieldPaths: [spec.tls.0.hosts.0, spec.rules.0.host]
+      - select: { kind: ConfigMap, name: MODULE-config }
+        fieldPaths: [data.PUBLIC_DOMAIN]
+      # https://MODULE.$DOMAIN
+      - select: { kind: ConfigMap, name: MODULE-config }
+        fieldPaths: [data.APP_URL]
+        options: { delimiter: "/", index: 2 }
+  # API port
+  - source: { kind: ModuleValues, fieldPath: spec.apiPort }
+    targets:
+      - select: { kind: Deployment, name: MODULE-api }
+        fieldPaths:
+          - spec.template.spec.containers.0.ports.0.containerPort
+          - spec.template.spec.containers.0.env.[name=PORT].value
+          - spec.template.spec.containers.0.startupProbe.httpGet.port
+          - spec.template.spec.containers.0.readinessProbe.httpGet.port
+          - spec.template.spec.containers.0.livenessProbe.httpGet.port
+      - select: { kind: Service, name: MODULE-api }
+        fieldPaths: [spec.ports.0.port, spec.ports.0.targetPort]
+      - select: { kind: Ingress }
+        fieldPaths:
+          - spec.rules.0.http.paths.0.backend.service.port.number
+          - spec.rules.0.http.paths.1.backend.service.port.number
+  # MODULE-… : config/secret refs, images, backends, then the names themselves
+  - source: { kind: ModuleValues, fieldPath: spec.name }
+    targets:
+      - select: { kind: Deployment, name: MODULE-api }
+        fieldPaths:
+          - spec.template.spec.containers.0.envFrom.0.configMapRef.name
+          - spec.template.spec.containers.0.envFrom.1.secretRef.name
+        options: { delimiter: "-", index: 0 }
+      # ghcr.io/rawtoh-io/module-MODULE-{api,web}:production
+      - select: { kind: Deployment }
+        fieldPaths: [spec.template.spec.containers.0.image]
+        options: { delimiter: "-", index: 2 }
+      - select: { kind: Deployment }
+        fieldPaths:
+          - metadata.name
+          - spec.selector.matchLabels.app
+          - spec.template.metadata.labels.app
+        options: { delimiter: "-", index: 0 }
+      - select: { kind: Service }
+        fieldPaths: [metadata.name, spec.selector.app]
+        options: { delimiter: "-", index: 0 }
+      - select: { kind: Ingress }
+        fieldPaths:
+          - spec.tls.0.secretName
+          - spec.rules.0.http.paths.*.backend.service.name
+        options: { delimiter: "-", index: 0 }
+      - select: { kind: Ingress }
+        fieldPaths: [metadata.name]
+      - select: { kind: ConfigMap, name: MODULE-config }
+        fieldPaths: [metadata.name]
+        options: { delimiter: "-", index: 0 }
