@@ -53,5 +53,5 @@
     "url": "git+https://github.com/rawtoh-io/modules.git",
     "directory": "packages/sdk-ts"
   },
-  "license": "UNLICENSED"
+  "license": "Apache-2.0"
 }

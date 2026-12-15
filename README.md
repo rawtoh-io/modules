@@ -50,3 +50,7 @@ macOS and Windows.
 
 Docker images are built from the repository root:
 `docker build -f modules/twitch/apps/api/Dockerfile .`
+
+## License
+
+[Apache-2.0](LICENSE). The license covers the code, not the Rawtoh name or logo.

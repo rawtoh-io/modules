@@ -46,5 +46,5 @@
     "url": "git+https://github.com/rawtoh-io/modules.git",
     "directory": "packages/ui"
   },
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

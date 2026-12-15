@@ -3,7 +3,7 @@ name = "module-local-obs"
 version = "0.1.0"
 edition = "2024"
 description = "Rawtoh module: bridges a local obs-websocket (OBS Studio) to the hub"
-license = "UNLICENSED"
+license.workspace = true
 
 [dependencies]
 rawtoh-module-sdk.workspace = true

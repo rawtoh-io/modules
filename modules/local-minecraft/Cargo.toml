@@ -3,7 +3,7 @@ name = "module-local-minecraft"
 version = "0.1.0"
 edition = "2024"
 description = "Rawtoh module: drives a Minecraft Java server over RCON (summon, give, effects, chat)"
-license = "UNLICENSED"
+license.workspace = true
 
 [dependencies]
 rawtoh-module-sdk.workspace = true

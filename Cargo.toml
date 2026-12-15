@@ -4,3 +4,6 @@ members = ["packages/sdk-rust", "modules/local-obs", "modules/local-midi", "modu
 
 [workspace.dependencies]
 rawtoh-module-sdk = { path = "packages/sdk-rust" }
+
+[workspace.package]
+license = "Apache-2.0"
