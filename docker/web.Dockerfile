@@ -17,6 +17,11 @@ RUN bun install --frozen-lockfile --filter "@rawtoh/${MODULE}-web"
 COPY packages/ui/ packages/ui/
 COPY modules/${MODULE}/packages/shared/ modules/${MODULE}/packages/shared/
 COPY modules/${MODULE}/apps/web/ modules/${MODULE}/apps/web/
+# Hub origins baked into the bundle by the modules that call the hub from the
+# browser (board's media library). CI passes https://app.<DOMAIN> for both;
+# unset, those modules fall back to their dev defaults.
+ARG VITE_RAWTOH_API_URL
+ARG VITE_RAWTOH_APP_URL
 RUN bun run --filter "@rawtoh/${MODULE}-web" build
 
 # ── Static files ────────────────────────────────────────────────

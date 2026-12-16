@@ -1,0 +1,20 @@
+# Module Board — k3s manifests. Deploys into the shared `rawtoh` namespace
+# of the main Rawtoh cluster (see DEPLOYMENT.md in rawtoh-io/app).
+# The Deployments, Services, Ingress and ConfigMap come from the shared
+# component in deploy/k8s/module; this file only carries what is specific.
+#
+# Apply (CI does exactly this):
+#   export DOMAIN=rawtoh.io
+#   kubectl kustomize deploy/k8s | envsubst '$DOMAIN' | kubectl apply -f -
+#
+# Secrets are NOT here: created once from bootstrap/secrets.example.yaml.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - values.yaml
+components:
+  - ../../../../deploy/k8s/module
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: module-board
+    includeSelectors: true

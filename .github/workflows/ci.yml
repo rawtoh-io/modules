@@ -139,7 +139,12 @@ jobs:
         with:
           context: .
           file: docker/${{ matrix.image }}.Dockerfile
-          build-args: MODULE=${{ matrix.module }}
+          # The VITE_RAWTOH_* origins are only read by the SPAs that call the
+          # hub from the browser (board); the API images ignore them.
+          build-args: |
+            MODULE=${{ matrix.module }}
+            VITE_RAWTOH_API_URL=https://app.${{ vars.DOMAIN }}
+            VITE_RAWTOH_APP_URL=https://app.${{ vars.DOMAIN }}
           push: true
           tags: |
             ${{ env.REGISTRY }}/module-${{ matrix.module }}-${{ matrix.image }}:production
