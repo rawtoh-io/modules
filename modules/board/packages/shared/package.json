@@ -1,0 +1,20 @@
+{
+  "name": "@module-board/shared",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./board": "./src/board.ts",
+    "./element": "./src/element.ts",
+    "./tmp-element": "./src/tmp-element.ts",
+    "./tmp-board": "./src/tmp-board.ts",
+    "./media": "./src/media.ts",
+    "./config": "./src/config.ts",
+    "./user": "./src/user.ts"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

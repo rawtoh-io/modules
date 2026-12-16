@@ -4,6 +4,7 @@ First-party [Rawtoh](https://rawtoh.io) modules and the libraries to write your 
 
 | Path | What |
 |---|---|
+| [`modules/board`](modules/board) | Interactive boards: drag & drop elements, real-time updates, hub media library |
 | [`modules/twitch`](modules/twitch) | Twitch: chat, moderation, EventSub, polls, predictions… |
 | [`modules/obs`](modules/obs) | OBS Studio, bridged from the streamer's browser |
 | [`modules/cron`](modules/cron) | Scheduled `cron.tick` events |

@@ -1,0 +1,626 @@
+{
+  "openrpc": "1.3.2",
+  "info": {
+    "title": "Board",
+    "version": "0.1.0"
+  },
+  "methods": [
+    {
+      "name": "element.update_text",
+      "summary": "Update the displayed text of an element (temporary, view only)",
+      "params": [
+        {
+          "name": "slug",
+          "summary": "Element slug",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "text",
+          "summary": "New text to display",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "element.update_color",
+      "summary": "Update the displayed color of an element (temporary, view only)",
+      "params": [
+        {
+          "name": "slug",
+          "summary": "Element slug",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "color",
+          "summary": "New color (CSS value)",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "element.update_image",
+      "summary": "Update the displayed background image of an element (temporary, view only)",
+      "params": [
+        {
+          "name": "slug",
+          "summary": "Element slug",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "image",
+          "summary": "New image URL",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "board.update_color",
+      "summary": "Update the background color of a board (temporary, view only)",
+      "params": [
+        {
+          "name": "slug",
+          "summary": "Board slug",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "color",
+          "summary": "New color (CSS value)",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "board.update_image",
+      "summary": "Update the background image of a board (temporary, view only)",
+      "params": [
+        {
+          "name": "slug",
+          "summary": "Board slug",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "image",
+          "summary": "New image URL",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "board.list_elements",
+      "summary": "List all elements of a board, optionally filtered by type",
+      "params": [
+        {
+          "name": "slug",
+          "summary": "Board slug",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "element_type",
+          "summary": "Filter by element type (button, text, switch)",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "board_id": {
+                "type": "string"
+              },
+              "board_slug": {
+                "type": "string"
+              },
+              "element_id": {
+                "type": "string"
+              },
+              "element_slug": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "element_text": {
+                "type": "string"
+              },
+              "element_type": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "board.list",
+      "summary": "List the organization's boards (persistent)",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "board.create",
+      "summary": "Create a board (persistent)",
+      "params": [
+        {
+          "name": "name",
+          "summary": "Board name",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "slug",
+          "summary": "Board slug, unique in the organization",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "description",
+          "summary": "Description",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "width",
+          "summary": "Grid columns (default 5)",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "height",
+          "summary": "Grid rows (default 5)",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "color",
+          "summary": "Background CSS color",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "image",
+          "summary": "Background image URL",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object"
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "board.delete",
+      "summary": "Delete a board and its elements (persistent). Refuses to delete the last board.",
+      "params": [
+        {
+          "name": "slug",
+          "summary": "Board slug",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "element.create",
+      "summary": "Add an element to a board (persistent)",
+      "params": [
+        {
+          "name": "board_slug",
+          "summary": "Board slug",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "slug",
+          "summary": "Element slug (what scripts and board.click use)",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "type",
+          "summary": "button, text or switch (default button)",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "text",
+          "summary": "Displayed text",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "color",
+          "summary": "CSS color",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "image",
+          "summary": "Image URL",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "columnStart",
+          "summary": "Grid column start (1-based)",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "columnEnd",
+          "summary": "Grid column end (exclusive)",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "rowStart",
+          "summary": "Grid row start (1-based)",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "rowEnd",
+          "summary": "Grid row end (exclusive)",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "targetBoardId",
+          "summary": "Board id to open on click",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object"
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "element.update",
+      "summary": "Change an element's fields (persistent); omitted fields keep their value",
+      "params": [
+        {
+          "name": "board_slug",
+          "summary": "Board slug",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "element_slug",
+          "summary": "Element slug",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "type",
+          "summary": "button, text or switch (default button)",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "text",
+          "summary": "Displayed text",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "color",
+          "summary": "CSS color",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "image",
+          "summary": "Image URL",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "columnStart",
+          "summary": "Grid column start (1-based)",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "columnEnd",
+          "summary": "Grid column end (exclusive)",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "rowStart",
+          "summary": "Grid row start (1-based)",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "rowEnd",
+          "summary": "Grid row end (exclusive)",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "targetBoardId",
+          "summary": "Board id to open on click",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "slug",
+          "summary": "New element slug",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object"
+        }
+      },
+      "paramStructure": "by-name"
+    },
+    {
+      "name": "element.delete",
+      "summary": "Remove an element (persistent)",
+      "params": [
+        {
+          "name": "board_slug",
+          "summary": "Board slug",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "element_slug",
+          "summary": "Element slug",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "paramStructure": "by-name"
+    }
+  ],
+  "x-events": [
+    {
+      "name": "board.click",
+      "summary": "Emitted when a button is clicked on a board",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "board_id": {
+            "type": "string",
+            "description": "Board ID"
+          },
+          "board_slug": {
+            "type": "string",
+            "description": "Board slug"
+          },
+          "element_id": {
+            "type": "string",
+            "description": "Element ID"
+          },
+          "element_slug": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Element slug"
+          },
+          "element_type": {
+            "type": "string",
+            "description": "Element type (button, text, switch)"
+          },
+          "element_text": {
+            "type": "string",
+            "description": "Element text label"
+          }
+        }
+      }
+    }
+  ]
+}
