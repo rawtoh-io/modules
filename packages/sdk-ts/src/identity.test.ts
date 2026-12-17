@@ -35,3 +35,45 @@ describe("signChallenge", () => {
     ).toBe(false)
   })
 })
+
+// Shared with the hub: rawtoh-io/app packages/module-auth/test-vectors.json.
+import vectors from "../../test-vectors/module-register.json"
+
+describe("signChallenge against the hub's vectors", () => {
+  test("signs the vector message byte for byte", async () => {
+    // The TS SDK stores PKCS#8: the fixed seed behind the standard prefix.
+    const pkcs8 = new Uint8Array([
+      0x30,
+      0x2e,
+      0x02,
+      0x01,
+      0x00,
+      0x30,
+      0x05,
+      0x06,
+      0x03,
+      0x2b,
+      0x65,
+      0x70,
+      0x04,
+      0x22,
+      0x04,
+      0x20,
+      ...fromBase64Url(vectors.seed),
+    ])
+    const signature = await signChallenge(
+      { instanceId: vectors.instance_id, privateKey: toBase64Url(pkcs8) },
+      vectors.nonce
+    )
+    expect(signature).toBe(vectors.signature)
+  })
+
+  test("encodes like the hub: unpadded base64url", () => {
+    expect(toBase64Url(fromBase64Url(vectors.public_key))).toBe(
+      vectors.public_key
+    )
+    expect(toBase64Url(fromBase64Url(vectors.signature))).toBe(
+      vectors.signature
+    )
+  })
+})
