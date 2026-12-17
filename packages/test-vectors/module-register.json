@@ -1,0 +1,68 @@
+{
+  "$comment": "Copy of rawtoh-io/app packages/module-auth/test-vectors.json: the hub (Rust) and the API (TS) test against the same file. Both SDKs here must produce this exact signature. Never edit one copy alone: a change is a protocol break for every module.",
+  "context": "rawtoh-module-register:v1",
+  "seed": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA",
+  "public_key": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+  "instance_id": "0b6f6c1e-3c1a-4d3e-9f5a-6a1b2c3d4e5f",
+  "nonce": "q9Jx1sYc3mW0bN7hK2pL5vR8tA4eG6uZ1oQwE3yT0iM",
+  "message": "rawtoh-module-register:v1\n0b6f6c1e-3c1a-4d3e-9f5a-6a1b2c3d4e5f\nq9Jx1sYc3mW0bN7hK2pL5vR8tA4eG6uZ1oQwE3yT0iM",
+  "signature": "1Y6KBUpBCV7oLCj2PZuyCnuYW6Z5jZL3oDRKhh3bx2LABpgl3E_GpFb0dXOB3XEJNvGVQj3YuPdGZU1abUB_CA",
+  "rejected": [
+    {
+      "why": "other instance id",
+      "instance_id": "0b6f6c1e-3c1a-4d3e-9f5a-6a1b2c3d4e60",
+      "nonce": "q9Jx1sYc3mW0bN7hK2pL5vR8tA4eG6uZ1oQwE3yT0iM",
+      "signature": "1Y6KBUpBCV7oLCj2PZuyCnuYW6Z5jZL3oDRKhh3bx2LABpgl3E_GpFb0dXOB3XEJNvGVQj3YuPdGZU1abUB_CA"
+    },
+    {
+      "why": "other nonce",
+      "instance_id": "0b6f6c1e-3c1a-4d3e-9f5a-6a1b2c3d4e5f",
+      "nonce": "q9Jx1sYc3mW0bN7hK2pL5vR8tA4eG6uZ1oQwE3yT0iN",
+      "signature": "1Y6KBUpBCV7oLCj2PZuyCnuYW6Z5jZL3oDRKhh3bx2LABpgl3E_GpFb0dXOB3XEJNvGVQj3YuPdGZU1abUB_CA"
+    },
+    {
+      "why": "padded signature",
+      "instance_id": "0b6f6c1e-3c1a-4d3e-9f5a-6a1b2c3d4e5f",
+      "nonce": "q9Jx1sYc3mW0bN7hK2pL5vR8tA4eG6uZ1oQwE3yT0iM",
+      "signature": "1Y6KBUpBCV7oLCj2PZuyCnuYW6Z5jZL3oDRKhh3bx2LABpgl3E_GpFb0dXOB3XEJNvGVQj3YuPdGZU1abUB_CA=="
+    },
+    {
+      "why": "standard base64 alphabet",
+      "instance_id": "0b6f6c1e-3c1a-4d3e-9f5a-6a1b2c3d4e5f",
+      "nonce": "q9Jx1sYc3mW0bN7hK2pL5vR8tA4eG6uZ1oQwE3yT0iM",
+      "signature": "1Y6KBUpBCV7oLCj2PZuyCnuYW6Z5jZL3oDRKhh3bx2LABpgl3E/GpFb0dXOB3XEJNvGVQj3YuPdGZU1abUB/CA"
+    },
+    {
+      "why": "truncated signature",
+      "instance_id": "0b6f6c1e-3c1a-4d3e-9f5a-6a1b2c3d4e5f",
+      "nonce": "q9Jx1sYc3mW0bN7hK2pL5vR8tA4eG6uZ1oQwE3yT0iM",
+      "signature": "1Y6KBUpBCV7oLCj2PZuyCnuYW6Z5jZL3oDRKhh3bx2LABpgl3E_GpFb0dXOB3XEJNvGVQj3YuPdGZU1abUB_"
+    },
+    {
+      "why": "flipped last byte",
+      "instance_id": "0b6f6c1e-3c1a-4d3e-9f5a-6a1b2c3d4e5f",
+      "nonce": "q9Jx1sYc3mW0bN7hK2pL5vR8tA4eG6uZ1oQwE3yT0iM",
+      "signature": "1Y6KBUpBCV7oLCj2PZuyCnuYW6Z5jZL3oDRKhh3bx2LABpgl3E_GpFb0dXOB3XEJNvGVQj3YuPdGZU1abUB_CQ"
+    },
+    {
+      "why": "non-canonical trailing bits in signature",
+      "instance_id": "0b6f6c1e-3c1a-4d3e-9f5a-6a1b2c3d4e5f",
+      "nonce": "q9Jx1sYc3mW0bN7hK2pL5vR8tA4eG6uZ1oQwE3yT0iM",
+      "signature": "1Y6KBUpBCV7oLCj2PZuyCnuYW6Z5jZL3oDRKhh3bx2LABpgl3E_GpFb0dXOB3XEJNvGVQj3YuPdGZU1abUB_CB"
+    }
+  ],
+  "rejected_public_keys": [
+    {
+      "why": "non-canonical trailing bits",
+      "public_key": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmR"
+    },
+    {
+      "why": "padded",
+      "public_key": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ="
+    },
+    {
+      "why": "31 bytes",
+      "public_key": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60El"
+    }
+  ]
+}

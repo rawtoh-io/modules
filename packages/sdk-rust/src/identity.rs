@@ -127,4 +127,26 @@ mod tests {
                 .is_err()
         );
     }
+
+    /// Shared with the hub: rawtoh-io/app packages/module-auth/test-vectors.json.
+    #[test]
+    fn signs_the_hub_vector_byte_for_byte() {
+        let v: serde_json::Value =
+            serde_json::from_str(include_str!("../../test-vectors/module-register.json")).unwrap();
+        let s = |k: &str| v[k].as_str().unwrap().to_string();
+        // The Rust SDK stores the raw 32-byte seed.
+        let identity = Identity {
+            instance_id: s("instance_id"),
+            private_key: s("seed"),
+        };
+        assert_eq!(
+            sign_challenge(&identity, &s("nonce")).unwrap(),
+            s("signature")
+        );
+        let seed: [u8; 32] = base64url::decode(&s("seed")).unwrap().try_into().unwrap();
+        assert_eq!(
+            base64url::encode(SigningKey::from_bytes(&seed).verifying_key().as_bytes()),
+            s("public_key")
+        );
+    }
 }
