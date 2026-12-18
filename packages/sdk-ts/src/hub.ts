@@ -114,6 +114,13 @@ export class HubConnection {
       throw new Error("Registration rejected")
     }
 
+    // Stopped during the handshake: nobody tracks this socket any more, and
+    // left open it would keep the instance online on the hub.
+    if (this.stopping) {
+      client.terminate()
+      throw new Error("Stopped while connecting")
+    }
+
     this.log("Registered successfully")
     this.client = client
   }

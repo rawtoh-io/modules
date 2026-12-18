@@ -20,6 +20,8 @@
   "packageManager": "bun@1.4.4",
   "workspaces": [
     "packages/sdk-ts",
+    "packages/test-utils",
+    "packages/test-vectors",
     "packages/ui",
     "modules/*",
     "modules/*/apps/*",

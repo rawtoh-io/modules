@@ -1,0 +1,18 @@
+{
+  "name": "@rawtoh/test-utils",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./encryption": "./src/encryption.ts",
+    "./hub-connection": "./src/hub-connection.ts",
+    "./org-isolation": "./src/org-isolation.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@rawtoh/module-sdk": "workspace:*",
+    "@types/bun": "^1.3.9",
+    "typescript": "^5.7.0"
+  }
+}

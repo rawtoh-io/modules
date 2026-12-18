@@ -195,7 +195,8 @@ async function connectOrg(orgId: string, identity: RawtohIdentity): Promise<void
   try {
     await tryConnect(conn);
   } catch (err) {
-    connections.delete(orgId);
+    // A newer connection may have replaced this one while it was failing.
+    if (connections.get(orgId) === conn) connections.delete(orgId);
     throw err;
   }
   disconnectReasons.delete(orgId);
@@ -228,6 +229,13 @@ async function tryConnect(conn: OrgConnection): Promise<void> {
   if (result !== true && !(result as { accepted?: boolean })?.accepted) {
     client.close();
     throw new Error(`Registration rejected`);
+  }
+
+  // Stopped during the handshake: nobody tracks this socket any more, and left
+  // open it would keep the instance online on the hub.
+  if (conn.stopping) {
+    client.terminate();
+    throw new Error("Stopped while connecting");
   }
 
   console.log(`[ws:${conn.orgId}] Registered successfully`);

@@ -55,7 +55,8 @@ async function connectAccount(account: Account): Promise<void> {
   try {
     await tryConnect(conn);
   } catch (err) {
-    connections.delete(conn.accountId);
+    // A newer connection may have replaced this one while it was failing.
+    if (connections.get(conn.accountId) === conn) connections.delete(conn.accountId);
     throw err;
   }
   disconnectReasons.delete(conn.accountId);
@@ -90,6 +91,13 @@ async function tryConnect(conn: AccountConnection): Promise<void> {
   if (result !== true && !(result as { accepted?: boolean })?.accepted) {
     client.close();
     throw new Error("Registration rejected");
+  }
+
+  // Stopped during the handshake: nobody tracks this socket any more, and left
+  // open it would keep the instance online on the hub.
+  if (conn.stopping) {
+    client.terminate();
+    throw new Error("Stopped while connecting");
   }
 
   console.log(`[ws:${conn.xUsername}] Registered successfully`);

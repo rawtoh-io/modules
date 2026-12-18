@@ -1,0 +1,8 @@
+{
+  "name": "@rawtoh/test-vectors",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./module-register.json": "./module-register.json"
+  }
+}
