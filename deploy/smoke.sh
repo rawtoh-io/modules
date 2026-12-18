@@ -16,7 +16,7 @@ check() {
     fi
     sleep "${SMOKE_DELAY:-5}"
   done
-  echo "::error::$1: expected $2 with '$3', got: ${out: -300}"
+  echo "::warning::$1: expected $2 with '$3', got: $(tail -c 300 <<<"$out" | tr '\n' ' ')"
   return 1
 }
 
