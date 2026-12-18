@@ -16,7 +16,8 @@ test("same schedule, two names → two ticks told apart by name; unscheduleAccou
   await Bun.sleep(1100);
   unscheduleAccount("a1");
 
-  expect(emitted.map((e) => e.data.name).sort().slice(0, 2)).toEqual(["obs", "twitch"]);
+  // 1.1 s may hold one or two ticks of each.
+  expect([...new Set(emitted.map((e) => e.data.name))].sort()).toEqual(["obs", "twitch"]);
   expect(emitted.every((e) => e.accountId === "a1" && e.event === "cron.tick" && e.data.schedule === "* * * * * *")).toBe(true);
 
   const count = emitted.length;
