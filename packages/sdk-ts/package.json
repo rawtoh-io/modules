@@ -36,6 +36,7 @@
   },
   "devDependencies": {
     "@hono/session": "^0.2.0",
+    "@rawtoh/test-vectors": "workspace:*",
     "@types/bun": "^1.2.0",
     "@types/ws": "^8.18.1",
     "hono": "^4.7.0",
