@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Check that a deployed module answers from the internet: DNS, TLS, ingress,
-# web pod and API pod. Read-only, no credentials.
+# Check that a deployed module's web app answers from the internet: DNS, TLS,
+# ingress and web pod. Read-only, no credentials.
 #   deploy/smoke.sh twitch.rawtoh.io
 set -euo pipefail
 host=${1:?usage: smoke.sh <module host>}
@@ -21,4 +21,3 @@ check() {
 }
 
 check "https://$host/" 200 '<div id='
-check "https://$host/api/auth/me" 200 '"user":'

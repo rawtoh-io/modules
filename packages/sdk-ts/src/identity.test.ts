@@ -37,7 +37,7 @@ describe("signChallenge", () => {
 })
 
 // Shared with the hub: rawtoh-io/app packages/module-auth/test-vectors.json.
-import vectors from "../../test-vectors/module-register.json"
+import vectors from "@rawtoh/test-vectors/module-register.json"
 
 describe("signChallenge against the hub's vectors", () => {
   test("signs the vector message byte for byte", async () => {

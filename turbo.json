@@ -49,10 +49,6 @@
     "test": {
       "dependsOn": [
         "^build"
-      ],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/packages/test-vectors/**"
       ]
     }
   }
