@@ -1,6 +1,6 @@
 import { spyOn } from "bun:test";
 import { Hono } from "hono";
-import { forbidAll, MY_ORG, OTHER_ORG, testOrgIsolation } from "../../../../../packages/test-utils/org-isolation";
+import { forbidAll, MY_ORG, OTHER_ORG, testOrgIsolation } from "@rawtoh/test-utils/org-isolation";
 import * as connections from "./connections";
 import * as db from "./db";
 import auth from "./routes/auth";

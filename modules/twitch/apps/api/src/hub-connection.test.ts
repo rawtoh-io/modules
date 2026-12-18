@@ -1,6 +1,6 @@
 import { expect, spyOn, test } from "bun:test";
 import { TwitchClient } from "./twitch";
-import { testHubConnection } from "../../../../../packages/test-utils/hub-connection";
+import { testHubConnection } from "@rawtoh/test-utils/hub-connection";
 import type { Account } from "./db";
 
 // The hub side works without Twitch: a failed Twitch login is only logged.

@@ -2,7 +2,7 @@
 // hub, and above all that no socket outlives the connection the user stopped.
 // A stray socket keeps the instance "online" and answering on the hub.
 import { afterAll, afterEach, beforeEach, describe, expect, test } from "bun:test";
-import type { RawtohIdentity } from "../sdk-ts/src/identity";
+import type { RawtohIdentity } from "@rawtoh/module-sdk";
 import type { ServerWebSocket } from "bun";
 
 export interface HubAdapter {
