@@ -34,7 +34,8 @@ async function connectAccount(account: Account): Promise<void> {
   try {
     await hub.start();
   } catch (err) {
-    disconnectAccount(account.id);
+    // A newer connection may have replaced this one while it was failing.
+    if (byAccount.get(account.id) === hub) disconnectAccount(account.id);
     throw err;
   }
 }
