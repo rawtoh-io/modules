@@ -1,4 +1,4 @@
-import { testHubConnection } from "../../../../../packages/test-utils/hub-connection";
+import { testHubConnection } from "@rawtoh/test-utils/hub-connection";
 import type { Account } from "./db";
 
 await testHubConnection(async () => {

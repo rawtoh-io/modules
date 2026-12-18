@@ -1,4 +1,4 @@
-import { testEncryption } from "../../../../../packages/test-utils/encryption";
+import { testEncryption } from "@rawtoh/test-utils/encryption";
 
 let copy = 0;
 testEncryption(async () => {
