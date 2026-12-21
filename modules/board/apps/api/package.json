@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "bun run migrate.ts && bun run src/index.ts",
-    "test": "bun test",
+    "test": "bun test --isolate",
     "dev": "bun --env-file=../../.env --watch run src/index.ts",
     "db:generate": "bun --env-file=../../.env drizzle-kit generate",
     "db:migrate": "bun --env-file=../../.env drizzle-kit migrate",
@@ -25,6 +25,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@rawtoh/test-utils": "workspace:*",
     "@types/bun": "^1.3.9",
     "@types/ws": "^8.18.1",
     "drizzle-kit": "^0.31.10",

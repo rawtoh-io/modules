@@ -201,6 +201,13 @@ jobs:
             kubectl -n rawtoh rollout status "deployment/$MODULE-$img" --timeout=300s
           done
 
+      # The rollout only proves the pods are healthy inside the cluster.
+      # A warning only: GitHub's runners sometimes cannot reach the server
+      # (connection timeouts) while it is up for everyone else.
+      - name: Check the public URLs
+        continue-on-error: true
+        run: bash deploy/smoke.sh '${{ matrix.module }}.${{ vars.DOMAIN }}'
+
   # Keep the registry under the Free-plan storage quota. Runs only after a
   # successful build, so the versions just pushed are the ones kept.
   cleanup:

@@ -76,7 +76,10 @@ boards.get(
 	resolveOrg(),
 	async (c) => {
 		const orgId = c.req.param("orgId");
-		const boardId = c.req.param("boardId");
+		const board = await getBoard(c.req.param("boardId"));
+		// broadcast() is keyed by board alone, so the org is checked here.
+		if (!board || board.orgId !== orgId)
+			return c.json({ error: "Board not found" }, 404);
 
 		const stream = new ReadableStream({
 			start(controller) {
@@ -87,7 +90,7 @@ boards.get(
 					);
 				};
 				send("connected", "{}");
-				const unsubscribe = subscribe(orgId, boardId, send);
+				const unsubscribe = subscribe(orgId, board.id, send);
 				const keepalive = setInterval(() => {
 					controller.enqueue(encoder.encode(": keepalive\n\n"));
 				}, 15000);
